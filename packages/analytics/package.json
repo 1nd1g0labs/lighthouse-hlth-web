@@ -1,0 +1,59 @@
+{
+  "name": "@lighthouse-hlth/analytics",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vendor-agnostic analytics abstraction for Lighthouse HLTH",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./adapters/posthog": {
+      "types": "./dist/adapters/posthog.d.ts",
+      "import": "./dist/adapters/posthog.mjs",
+      "require": "./dist/adapters/posthog.js"
+    },
+    "./adapters/noop": {
+      "types": "./dist/adapters/noop.d.ts",
+      "import": "./dist/adapters/noop.mjs",
+      "require": "./dist/adapters/noop.js"
+    },
+    "./tracking": {
+      "types": "./dist/tracking/index.d.ts",
+      "import": "./dist/tracking/index.mjs",
+      "require": "./dist/tracking/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "next": "^14.0.0 || ^15.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^14.2.0",
+    "@types/react": "^18.2.48",
+    "jsdom": "^24.0.0",
+    "posthog-js": "^1.200.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "peerDependenciesMeta": {
+    "posthog-js": {
+      "optional": true
+    }
+  }
+}
