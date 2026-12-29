@@ -25,7 +25,7 @@ export const resources: Resource[] = [
   {
     slug: 'clinicarbon',
     title: 'CliniCarbon',
-    kind: 'Reference workbook · $750 a year',
+    kind: 'Workbook · From $750 a year',
     blurb:
       '1,413 audit-ready emission factors for healthcare carbon accounting, each traced to its source.',
     href: '/carbon',
@@ -35,18 +35,8 @@ export const resources: Resource[] = [
     slug: 'vital-signs',
     title: 'Vital Signs',
     kind: 'Hospital climate audit · Free',
-    blurb:
-      'A six-step audit for Colorado hospitals, scored against the levers with clinical and energy evidence behind them.',
+    blurb: 'A six-step audit for Colorado hospitals, scored across five dimensions.',
     href: '/audit',
     linkLabel: 'Start the audit',
-  },
-  {
-    slug: 'colorado-playbook',
-    title: 'Colorado Playbook',
-    kind: 'State guide',
-    blurb:
-      'Regulatory compliance, wildfire resilience and incentive stacking for Colorado health systems.',
-    href: '/colorado-playbook',
-    linkLabel: 'Open the playbook',
   },
 ];

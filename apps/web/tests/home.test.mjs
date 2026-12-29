@@ -22,11 +22,29 @@ function resolves(href) {
 const internalLinks = (source) =>
   [...source.matchAll(/href[=:]\s*["'{]+(\/[^"'}]*)/g)].map((m) => m[1]);
 
-test('the home page lists four resources, the readout first and CliniCarbon beside it', () => {
+test('the home page lists three resources, the readout first and CliniCarbon beside it', () => {
   assert.deepEqual(
     resources.map((r) => r.slug),
-    ['colorado-medicaid-directory', 'clinicarbon', 'vital-signs', 'colorado-playbook'],
+    ['colorado-medicaid-directory', 'clinicarbon', 'vital-signs'],
   );
+});
+
+/** Every .tsx file that makes up a card's target page, as [name, source] pairs. */
+function pageSources(href) {
+  const folder = path.join(APP, href);
+  return fs
+    .readdirSync(folder, { recursive: true })
+    .map(String)
+    .filter((file) => file.endsWith('.tsx'))
+    .map((file) => [path.join('app', href, file), fs.readFileSync(path.join(folder, file), 'utf8')]);
+}
+
+test('no resource card leads to a page with a button that goes nowhere', () => {
+  for (const r of resources) {
+    for (const [file, source] of pageSources(r.href)) {
+      assert.ok(!source.includes('href="#"'), `${file} has a link that leads nowhere`);
+    }
+  }
 });
 
 test('every resource is described the same way, so none outranks another', () => {
@@ -51,10 +69,30 @@ test('resource wording uses no long dashes and no double hyphens', () => {
   }
 });
 
-test('the price on the CliniCarbon card is the one its own page shows', () => {
+test('the CliniCarbon card gives the lowest price its own page shows, and says it is the lowest', () => {
   const card = resources.find((r) => r.slug === 'clinicarbon');
-  assert.match(card.kind, /\$750/);
-  assert.match(read('app/carbon/page.tsx'), /\$750/);
+  const page = read('app/carbon/page.tsx');
+  const shown = [...page.matchAll(/text-4xl[^>]*>\$([0-9,]+)</g)].map((m) => Number(m[1].split(',').join('')));
+  assert.ok(shown.length > 1, 'expected the page to show more than one price');
+  const lowest = `$${Math.min(...shown).toLocaleString('en-US')}`;
+  assert.deepEqual(card.kind.match(/\$[0-9,]+/g), [lowest]);
+  assert.ok(card.kind.includes(`From ${lowest} a year`), card.kind);
+});
+
+test('the count on the CliniCarbon card is the one its own page gives', () => {
+  const card = resources.find((r) => r.slug === 'clinicarbon');
+  const [count] = card.blurb.match(/[0-9,]{4,}/);
+  assert.ok(read('app/carbon/page.tsx').includes(count), `${count} is not on the CliniCarbon page`);
+});
+
+test('what the Vital Signs card says can be found on the audit page', () => {
+  const card = resources.find((r) => r.slug === 'vital-signs');
+  const sources = pageSources(card.href).map(([, source]) => source).join('\n');
+  assert.match(card.blurb, /six-step/);
+  assert.equal(new Set(sources.match(/eyebrow="Step [0-9][0-9]"/g)).size, 6);
+  assert.match(card.blurb, /five dimensions/);
+  assert.match(sources, /five dimensions/);
+  assert.doesNotMatch(card.blurb, /evidence/i);
 });
 
 test('the line shown before the first readout has one home', () => {

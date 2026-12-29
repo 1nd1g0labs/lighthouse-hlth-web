@@ -70,7 +70,7 @@ export default function Home() {
               Resources
             </h2>
           </FadeIn>
-          <StaggerChildren className="mt-8 grid auto-rows-fr gap-6 md:grid-cols-2">
+          <StaggerChildren className="mt-8 grid auto-rows-fr gap-6 lg:grid-cols-3">
             {resources.map((resource) => (
               <StaggerItem key={resource.slug} className="h-full">
                 <Link
