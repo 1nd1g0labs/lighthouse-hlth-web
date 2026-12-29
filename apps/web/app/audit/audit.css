@@ -1,0 +1,64 @@
+/* Audit page styles — extracted from the artifact's FontInjector.
+   Font CSS vars (--font-display, --font-body, --font-mono) are defined by
+   @1nd1g0labs/lighthouse-hlth-ui tokens and wired to next/font/google
+   families in app/layout.tsx. Class names are scoped with `audit-` to
+   avoid collision with global utilities. */
+
+.audit-display {
+  font-family: var(--font-display), Fraunces, 'Newsreader', Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.audit-body {
+  font-family: var(--font-body), Geist, 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.audit-mono {
+  font-family: var(--font-mono), 'JetBrains Mono', 'Geist Mono', Menlo, monospace;
+}
+
+@keyframes auditRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.audit-rise {
+  animation: auditRiseIn 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.audit-topo-bg {
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(212, 168, 74, 0.06) 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(91, 143, 168, 0.08) 0%, transparent 35%);
+}
+
+.audit-hairline {
+  border-color: #d7cfbd;
+}
+
+.audit-focus-ring:focus-visible {
+  outline: 2px solid #d4a84a;
+  outline-offset: 2px;
+}
+
+.audit-optcard {
+  transition: all 180ms ease;
+  border: 1px solid #d7cfbd;
+}
+
+.audit-optcard:hover {
+  border-color: #4a6b4f;
+}
+
+.audit-optcard.audit-selected {
+  border-color: #1f3a2e;
+  background: #f7f3e8;
+  box-shadow: inset 4px 0 0 #d4a84a;
+}

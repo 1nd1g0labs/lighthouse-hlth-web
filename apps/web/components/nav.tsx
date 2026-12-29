@@ -8,6 +8,7 @@ import { LighthouseBeam } from '@/components/icons';
 
 const navLinks = [
   { href: '/carbon', label: 'CliniCarbon' },
+  { href: '/audit', label: 'Vital Signs' },
   { href: '/#platform', label: 'Platform' },
   { href: '/blog', label: 'Blog' },
 ];
@@ -17,7 +18,7 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50">
-      <nav className="border-b border-white/10 bg-navy/65 backdrop-blur-xl">
+      <nav className="border-b border-white/10 bg-forest/65 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
           <Link href="/" className="flex items-center gap-2.5">
             <LighthouseBeam className="text-primary" size={24} />
@@ -39,7 +40,7 @@ export function Nav() {
             ))}
             <Link
               href="/contact"
-              className="rounded-full bg-primary px-5 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-primary-soft"
+              className="rounded-full bg-primary px-5 py-2 text-[12px] font-semibold text-white transition-colors hover:bg-forest-700"
             >
               Contact us →
             </Link>
@@ -64,7 +65,7 @@ export function Nav() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="overflow-hidden border-b border-white/10 bg-navy/80 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-b border-white/10 bg-forest/80 backdrop-blur-xl md:hidden"
           >
             <div className="px-6 py-4">
               {navLinks.map((link) => (
