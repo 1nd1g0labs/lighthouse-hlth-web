@@ -7,9 +7,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { LighthouseBeam } from '@/components/icons';
 
 const navLinks = [
+  { href: '/colorado-medicaid-directory', label: 'Medicaid Readout' },
   { href: '/carbon', label: 'CliniCarbon' },
   { href: '/audit', label: 'Vital Signs' },
-  { href: '/#platform', label: 'Platform' },
   { href: '/blog', label: 'Blog' },
 ];
 

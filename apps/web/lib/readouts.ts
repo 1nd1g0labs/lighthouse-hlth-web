@@ -33,6 +33,9 @@ const MONTH_NAMES = [
   'December',
 ];
 
+/** Shown wherever the readout is named before its first issue exists. */
+export const FIRST_READOUT = 'The first readout covers January 2027.';
+
 export interface ReadoutIssue {
   month: string;
   title: string;

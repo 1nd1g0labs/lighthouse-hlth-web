@@ -2,11 +2,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Section } from '@/components/section';
 import { Markdown } from '@/components/markdown';
-import { getAllIssues, getMethod, monthLabel } from '@/lib/readouts';
+import { FIRST_READOUT, getAllIssues, getMethod, monthLabel } from '@/lib/readouts';
 
 const SITE_URL = 'https://www.lighthousehlth.com';
 const TITLE = 'Colorado Medicaid Directory Readout';
-const FIRST_READOUT = 'The first readout covers January 2027.';
 
 export function generateMetadata(): Metadata {
   // Until the first issue is out, the description must not read as if a call has been made.

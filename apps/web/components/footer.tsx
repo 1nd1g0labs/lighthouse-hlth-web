@@ -20,9 +20,6 @@ export function Footer() {
             <Link href="/carbon" className="transition-colors hover:text-white">
               CliniCarbon
             </Link>
-            <Link href="/#platform" className="transition-colors hover:text-white">
-              Platform
-            </Link>
             <Link href="/colorado-playbook" className="transition-colors hover:text-white">
               Colorado Playbook
             </Link>
