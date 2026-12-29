@@ -10,6 +10,13 @@ export interface BlogPost {
   date: string;
   excerpt: string;
   readTime: string;
+  description?: string;
+  ogImage?: string;
+  keywords?: string[];
+  canonical?: string;
+  tags?: string[];
+  author?: string;
+  dashboard?: string;
   content: string;
 }
 
@@ -28,6 +35,13 @@ export function getAllPosts(): BlogPost[] {
         date: data.date,
         excerpt: data.excerpt,
         readTime: data.readTime,
+        description: data.description,
+        ogImage: data.ogImage,
+        keywords: data.keywords,
+        canonical: data.canonical,
+        tags: data.tags,
+        author: data.author,
+        dashboard: data.dashboard,
         content,
       };
     })
