@@ -2,6 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Section } from '@/components/section';
 import { Markdown } from '@/components/markdown';
+import { MethodDiagram } from '@/components/method-diagram';
+import { LABELS } from '@/lib/method-diagram';
 import { FIRST_READOUT, getAllIssues, getMethod, monthLabel } from '@/lib/readouts';
 
 const SITE_URL = 'https://www.lighthousehlth.com';
@@ -93,6 +95,11 @@ export default function ReadoutPage() {
           >
             How the readout is made
           </h2>
+          {/* The picture first. The words below it stay the reference. */}
+          <MethodDiagram className="lg:-mx-24" />
+          <p className={`${eyebrow} mb-2 mt-14 border-t border-line pt-8`}>
+            {LABELS.full}
+          </p>
           <Markdown nested>{method}</Markdown>
         </section>
 
