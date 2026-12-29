@@ -90,10 +90,10 @@ export function KpiBenchmark({
             style={{ left: `${medianPercent}%` }}
             title={`Median: ${formatValue(medianValue!)}`}
           >
-            <div className="h-full w-0.5 bg-amber-500 dark:bg-amber-400" />
+            <div className="h-full w-0.5 bg-aspen-500 dark:bg-aspen-400" />
             <TrendingDown
               size={12}
-              className="absolute -top-4 text-amber-600 dark:text-amber-400"
+              className="absolute -top-4 text-aspen-600 dark:text-aspen-400"
             />
           </div>
         )}
@@ -124,7 +124,7 @@ export function KpiBenchmark({
         </div>
         {medianValue !== undefined && (
           <div className="flex items-center gap-1.5">
-            <TrendingDown size={12} className="text-amber-600 dark:text-amber-400" />
+            <TrendingDown size={12} className="text-aspen-600 dark:text-aspen-400" />
             <span>Median: {formatValue(medianValue)}</span>
           </div>
         )}

@@ -3,6 +3,7 @@ import { ImageResponse } from 'next/og';
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
+// Alpine Scientific beam mark: aspen #D4A84A on forest #1F3A2E.
 export default function Icon() {
   return new ImageResponse(
     (
@@ -13,7 +14,7 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0B1D2E',
+          background: '#1F3A2E', // forest
           borderRadius: 6,
         }}
       >
@@ -22,7 +23,7 @@ export default function Icon() {
           height="26"
           viewBox="0 0 32 32"
           fill="none"
-          stroke="#0A7E8C"
+          stroke="#D4A84A" // aspen
           strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"

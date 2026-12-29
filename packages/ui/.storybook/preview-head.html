@@ -1,0 +1,22 @@
+<!--
+  Alpine Scientific font loading for Storybook.
+
+  Storybook does not run inside Next.js, so `next/font` is not available.
+  We load Fraunces, Geist, and JetBrains Mono via Google Fonts and re-expose
+  the values under the design-system CSS variables that the tokens reference.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap"
+  rel="stylesheet">
+<style>
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter Tight', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', Menlo, monospace;
+    --font-fraunces: var(--font-display);
+    --font-geist-sans: var(--font-body);
+    --font-jetbrains-mono: var(--font-mono);
+  }
+</style>

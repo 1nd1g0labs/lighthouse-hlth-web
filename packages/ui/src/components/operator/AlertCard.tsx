@@ -79,7 +79,7 @@ const alertVariants = cva(
           'hover:shadow-md',
         ].join(' '),
         high: [
-          'bg-amber-50 border-amber-500',
+          'bg-aspen-50 border-aspen-500',
           'hover:shadow-md',
         ].join(' '),
         medium: [
@@ -188,7 +188,7 @@ function getSeverityIconColor(severity: AlertSeverity): string {
     case 'critical':
       return 'text-critical-600';
     case 'high':
-      return 'text-amber-600';
+      return 'text-aspen-600';
     case 'medium':
       return 'text-warning-main';
     case 'low':

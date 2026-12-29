@@ -17,13 +17,13 @@ const badgeVariants = cva(
         secondary: 'bg-secondary-500 text-white',
         accent: 'bg-accent-500 text-white',
         success: 'bg-green-500 text-white',
-        warning: 'bg-amber-500 text-gray-900',
+        warning: 'bg-aspen-500 text-gray-900',
         error: 'bg-red-500 text-white',
         info: 'bg-blue-500 text-white',
         outline: 'border-2 border-gray-200 text-gray-700 bg-transparent',
         // Sustainability badges
         emissionsHigh: 'bg-red-600 text-white',
-        emissionsMedium: 'bg-amber-500 text-white',
+        emissionsMedium: 'bg-aspen-500 text-white',
         emissionsLow: 'bg-green-500 text-white',
       },
       size: {

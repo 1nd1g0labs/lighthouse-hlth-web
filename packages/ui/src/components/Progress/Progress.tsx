@@ -28,11 +28,11 @@ const progressBarVariants = cva(
         secondary: 'bg-secondary-500',
         accent: 'bg-accent-500',
         success: 'bg-green-500',
-        warning: 'bg-amber-500',
+        warning: 'bg-aspen-500',
         error: 'bg-red-500',
         // Sustainability variants based on emission levels
         emissionsLow: 'bg-green-500',
-        emissionsMedium: 'bg-amber-500',
+        emissionsMedium: 'bg-aspen-500',
         emissionsHigh: 'bg-red-600',
         sustainability: 'bg-gradient-to-r from-primary-500 to-secondary-500',
       },

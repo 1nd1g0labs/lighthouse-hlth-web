@@ -131,75 +131,58 @@ Component.displayName = 'Component';
 
 ## 🎯 Brand Guidelines
 
-### Color Palette
+### Color Palette — Alpine Scientific (April 2026)
+
+**Canonical reference:** `DESIGN_TOKENS.md` at the repo root. Token values live in `packages/ui/src/tokens/colors.ts` and flow through `tailwind.config.js` and `styles.css`. **Do not hardcode hex values in components — consume from `@1nd1g0labs/lighthouse-hlth-ui` or via Tailwind utilities.**
+
 ```typescript
-// Lighthouse HLTH Brand Colors (Tailwind config)
-colors: {
-  // Primary: Hope & Trust (Blue-Green)
-  primary: {
-    50: '#E6F7F5',
-    100: '#CCEFE8',
-    500: '#0D9488',  // Main brand color
-    700: '#0F766E',
-    900: '#134E4A',
-  },
-
-  // Secondary: Care & Warmth (Amber)
-  secondary: {
-    50: '#FFFBEB',
-    100: '#FEF3C7',
-    500: '#F59E0B',
-    700: '#B45309',
-  },
-
-  // Success: Sustainability (Green)
-  success: {
-    500: '#10B981',
-    700: '#059669',
-  },
-
-  // Warning: Attention Needed (Yellow)
-  warning: {
-    500: '#FBBF24',
-    700: '#D97706',
-  },
-
-  // Error: Critical (Red)
-  error: {
-    500: '#EF4444',
-    700: '#DC2626',
-  },
-
-  // Neutrals: Clinical Clarity
-  gray: {
-    50: '#F9FAFB',
-    100: '#F3F4F6',
-    500: '#6B7280',
-    700: '#374151',
-    900: '#111827',
-  },
+// Alpine ramps (forest, moss, aspen, glacier, ember) each with 50–900 + DEFAULT
+// Neutrals are flat hex values
+{
+  forest: '#1F3A2E',   // primary, dark surface, h1-h3
+  moss:   '#4A6B4F',   // secondary, success state
+  aspen:  '#D4A84A',   // accent — CTA / focus / key callout (do not water down)
+  glacier:'#5B8FA8',   // data-viz blue, "Colorado context" callouts
+  ember:  '#C4633D',   // critical / high-impact warnings
+  bone:   '#EFE9DC',   // full-bleed page canvas only
+  paper:  '#F7F3E8',   // dominant card / section surface
+  slate:  '#2A2E2A',   // primary text
+  stone:  '#6B6F66',   // secondary text
+  line:   '#D7CFBD',   // hairline borders (1px)
 }
 ```
+
+**Semantic aliases (preferred for component code):**
+- `primary` → forest, `accent` → aspen, `surface` → paper, `canvas` → bone
+- `text-primary` → slate, `text-muted` → stone, `border-hairline` → line
+
+**Tailwind utilities exposed:** `bg-forest`, `bg-paper`, `bg-canvas`, `text-aspen`, `border-line`, `font-display`, `font-body`, `font-mono`, `shadow-card`.
+
+**GHG scope encoding:** scope1 = moss, scope2 = forest, scope3 = aspen, waste = glacier.
+
+**Beam mark:** aspen `#D4A84A` on forest `#1F3A2E` background.
 
 ### Typography
 ```typescript
 fontFamily: {
-  sans: ['Inter var', 'system-ui', 'sans-serif'],
-  display: ['Inter var', 'sans-serif'],
-  mono: ['JetBrains Mono', 'monospace'],
+  display: ['Fraunces', 'Newsreader', 'Georgia', 'serif'],   // h1-h3 only
+  body:    ['Geist', 'Inter Tight', 'system-ui', 'sans-serif'],
+  mono:    ['JetBrains Mono', 'Fira Code', 'monospace'],     // eyebrows, data labels
 }
 
-fontSize: {
-  xs: ['0.75rem', { lineHeight: '1rem' }],
-  sm: ['0.875rem', { lineHeight: '1.25rem' }],
-  base: ['1rem', { lineHeight: '1.5rem' }],
-  lg: ['1.125rem', { lineHeight: '1.75rem' }],
-  xl: ['1.25rem', { lineHeight: '1.75rem' }],
-  '2xl': ['1.5rem', { lineHeight: '2rem' }],
-  '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
-  '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
-}
+// h1 = 48px (down from Journal-era 54)
+// Eyebrow pattern: font-mono uppercase, 10-11px, letter-spacing 0.14-0.18em, color stone
 ```
+
+Fonts loaded via `next/font/google` in `apps/web/app/layout.tsx`; CSS vars `--font-display` / `--font-body` / `--font-mono` are wired through tokens.
+
+### Brand Voice (Alpine)
+- State facts, not aspirations. No "transform" / "revolutionize" / "unlock" / "empower."
+- Cite sources inline.
+- Hairlines and flat surfaces over gradients and heavy borders.
+- Aspen reserved for THE primary CTA, focus state, or key callout — do not water it down with secondary aspen accents.
+- Paper is the dominant card/section surface; bone is reserved for full-bleed canvas only.
+- One card-elevation shadow tier — neumorphic stacks have been culled.
 
 ### Spacing
 Use Tailwind's default spacing scale (4px base unit).

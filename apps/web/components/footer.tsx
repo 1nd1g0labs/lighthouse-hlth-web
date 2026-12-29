@@ -3,7 +3,7 @@ import { LighthouseBeam } from '@/components/icons';
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-white">
+    <footer className="bg-forest text-white">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>

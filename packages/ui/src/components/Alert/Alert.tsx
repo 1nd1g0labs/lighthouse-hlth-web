@@ -19,7 +19,7 @@ const alertVariants = cva(
           'bg-green-100 border-green-500 text-green-900',
         ].join(' '),
         warning: [
-          'bg-amber-100 border-amber-500 text-amber-900',
+          'bg-aspen-100 border-aspen-500 text-aspen-900',
         ].join(' '),
         error: [
           'bg-red-100 border-red-500 text-red-900',

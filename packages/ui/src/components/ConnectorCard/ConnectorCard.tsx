@@ -34,7 +34,7 @@ const connectorCardVariants = cva(
     variants: {
       state: {
         available: 'border-gray-200 bg-white hover:border-primary-300 hover:shadow-md',
-        early_access: 'border-amber-200 bg-amber-50/30 hover:border-amber-300 hover:shadow-md',
+        early_access: 'border-aspen-200 bg-aspen-50/30 hover:border-aspen-300 hover:shadow-md',
         discovering: 'border-primary-300 bg-primary-50/30 animate-pulse',
         authorizing: 'border-primary-400 bg-primary-50/50',
         connected: 'border-success-300 bg-success-50/30 hover:shadow-md',

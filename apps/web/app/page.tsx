@@ -44,30 +44,30 @@ const products = [
     statusColor: 'bg-emerald-500',
     description: '1,413 audit-ready healthcare emission factors. Full provenance, healthcare-tagged, regulatory framework mapping.',
     href: '/carbon',
-    color: 'text-product-carbon',
-    borderColor: 'border-product-carbon/20',
+    color: 'text-forest',
+    borderColor: 'border-forest/20',
   },
   {
     icon: FootprintIcon,
     tag: 'Footprint',
     title: 'Facility Tracking & Reporting',
     status: 'In development',
-    statusColor: 'bg-product-footprint',
+    statusColor: 'bg-glacier',
     description: 'Connect meters, invoices, and care data. Automated compliance reporting for CMS, Joint Commission, and state mandates.',
     href: '/#platform',
-    color: 'text-product-footprint',
-    borderColor: 'border-product-footprint/20',
+    color: 'text-glacier',
+    borderColor: 'border-glacier/20',
   },
   {
     icon: CapitalIcon,
     tag: 'Capital',
     title: 'Decision Intelligence',
     status: 'Coming',
-    statusColor: 'bg-product-capital',
+    statusColor: 'bg-aspen',
     description: 'ROI-ranked capital projects with incentive stacking. Surface the top five moves by emissions reduction and financial return.',
     href: '/#platform',
-    color: 'text-product-capital',
-    borderColor: 'border-product-capital/20',
+    color: 'text-aspen',
+    borderColor: 'border-aspen/20',
   },
 ];
 
@@ -76,36 +76,49 @@ const LS_INDIVIDUAL_URL = 'https://lighthousehlth.lemonsqueezy.com/checkout/buy/
 export default function Home() {
   return (
     <>
-      {/* Hero — lead with CliniCarbon */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-navy to-primary/30">
+      {/* Hero — Alpine direction. Bone canvas, Fraunces forest h1, mono eyebrow,
+          aspen primary CTA, hairline transition into Vital Signs card below.
+          No gradient. Copy preserved (already factual / CliniCarbon-forward). */}
+      <section className="relative bg-bone">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 lg:px-8">
           <div className="mx-auto max-w-3xl">
             <FadeIn>
-              <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/80">
-                Edition 2026.1 — Updated March 2026
-              </span>
+              <p
+                className="font-mono text-[10px] uppercase tracking-[0.16em]"
+                style={{ color: '#6B6F66' }}
+              >
+                Healthcare Decarbonization · Edition 2026.1
+              </p>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <h1 className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1
+                className="mt-4 font-display text-[36px] font-medium leading-[1.08] tracking-[-0.025em] sm:text-[44px] md:text-[48px]"
+                style={{ color: '#1F3A2E' }}
+              >
                 The definitive emission factor reference for healthcare carbon accounting.
               </h1>
             </FadeIn>
             <FadeIn delay={0.2}>
-              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base">
+              <p
+                className="mt-6 max-w-2xl text-sm leading-relaxed sm:text-base"
+                style={{ color: '#2A2E2A' }}
+              >
                 1,413 audit-ready factors from 11 EPA datasets — curated, healthcare-tagged, and provenance-documented. Built on the same data foundation as the Eckelman et al. study that established US healthcare at 8.5% of national emissions.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <a
                   href={LS_INDIVIDUAL_URL}
-                  className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-md bg-white px-8 text-sm font-semibold text-navy transition-colors hover:bg-gray-100"
+                  className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-sm px-8 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-90"
+                  style={{ background: '#D4A84A', color: '#1F3A2E' }}
                 >
                   Get CliniCarbon — $750/year
                 </a>
                 <Link
                   href="/#platform"
-                  className="inline-flex h-12 items-center text-sm font-medium text-white/60 underline underline-offset-4 transition-colors hover:text-white"
+                  className="inline-flex h-12 items-center text-sm font-medium underline underline-offset-4 transition-colors hover:opacity-70"
+                  style={{ color: '#6B6F66' }}
                 >
                   See what we're building →
                 </Link>
@@ -113,10 +126,55 @@ export default function Home() {
             </FadeIn>
           </div>
         </div>
+        <div className="mx-auto h-px max-w-7xl" style={{ background: '#D7CFBD' }} />
       </section>
 
       {/* Lemon Squeezy overlay checkout */}
       <script src="https://assets.lemonsqueezy.com/lemon.js" defer />
+
+      {/* Vital Signs audit — non-disruptive secondary hero card.
+          Hero copy: Version B (Clinical / Credibility-Forward) per
+          docs/copy/2026-04-25-vital-signs-launch-copy.md. Single primary CTA;
+          secondary link intentionally stripped per Nick. Alpine token-adjacent
+          treatment (paper card, forest text, aspen CTA, mono eyebrow) for
+          cohesion with /audit. */}
+      <section className="bg-[#EFE9DC] px-6 py-12">
+        <div className="mx-auto max-w-5xl">
+          <FadeIn>
+            <div
+              className="rounded-sm border p-8 md:p-10"
+              style={{ background: '#F7F3E8', borderColor: '#D7CFBD' }}
+            >
+              <p
+                className="font-mono text-[10px] uppercase tracking-[0.18em]"
+                style={{ color: '#6B6F66' }}
+              >
+                Climate Audit · Vital Signs
+              </p>
+              <h2
+                className="mt-3 font-display text-2xl font-medium md:text-3xl"
+                style={{ color: '#1F3A2E', lineHeight: 1.15, maxWidth: 720 }}
+              >
+                The decarbonization levers that actually move tons of CO₂e.
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed" style={{ color: '#2A2E2A' }}>
+                Vital Signs is a six-step audit for Colorado hospitals — anesthetic gas selection, inhaler formulary,
+                building combustion, supply, and governance — scored against the levers with defensible clinical and
+                energy evidence behind them. Free. No consultant required.
+              </p>
+              <div className="mt-6">
+                <Link
+                  href="/audit"
+                  className="inline-flex h-11 items-center gap-2 rounded-sm px-6 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-90"
+                  style={{ background: '#D4A84A', color: '#1F3A2E' }}
+                >
+                  Start the audit →
+                </Link>
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
 
       {/* Stats bar */}
       <section className="border-b border-border-subtle bg-white px-6 py-8">
@@ -124,7 +182,7 @@ export default function Home() {
           {cliniCarbonStats.map((stat, i) => (
             <FadeIn key={stat.label} delay={i * 0.1}>
               <div>
-                <p className="font-display text-2xl font-bold text-navy">{stat.value}</p>
+                <p className="font-display text-2xl font-bold text-forest">{stat.value}</p>
                 <p className="text-xs font-medium text-gray-400">{stat.label}</p>
               </div>
             </FadeIn>
@@ -146,11 +204,11 @@ export default function Home() {
             <StaggerItem key={d.title}>
               <div
                 className={`rounded-xl border border-border-subtle p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
-                  i === 0 ? 'bg-navy text-white' : 'bg-white'
+                  i === 0 ? 'bg-forest text-white' : 'bg-white'
                 }`}
               >
                 <d.icon
-                  className={i === 0 ? 'mb-3 text-primary-soft' : 'mb-3 text-primary'}
+                  className={i === 0 ? 'mb-3 text-aspen' : 'mb-3 text-primary'}
                   size={24}
                   strokeWidth={1.5}
                 />
@@ -168,7 +226,7 @@ export default function Home() {
           <div className="mt-8 text-center">
             <Link
               href="/carbon"
-              className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary-soft"
+              className="text-sm font-medium text-primary underline underline-offset-4 hover:text-forest-700"
             >
               See full workbook contents and pricing →
             </Link>
@@ -215,7 +273,7 @@ export default function Home() {
 
       {/* Credibility — Eckelman citation + founder origin */}
       <FadeIn>
-        <section className="bg-navy px-6 py-16 text-center text-white">
+        <section className="bg-forest px-6 py-16 text-center text-white">
           <div className="mx-auto max-w-2xl">
             <blockquote className="font-display text-lg font-semibold leading-relaxed sm:text-xl">
               US healthcare is responsible for 8.5% of national greenhouse gas emissions — more than the entire agriculture sector.
@@ -273,26 +331,27 @@ export default function Home() {
         </StaggerChildren>
       </Section>
 
-      {/* Final CTA */}
+      {/* Final CTA — Alpine: forest flat surface (no gradient), aspen CTA */}
       <FadeIn>
-        <section className="bg-gradient-to-br from-navy to-primary/80 px-6 py-20 text-center text-white">
+        <section className="bg-forest px-6 py-20 text-center text-white">
           <div className="mx-auto max-w-2xl">
             <h2 className="font-display text-h4 font-semibold md:text-h3">
               Stop assembling emission factors from scratch.
             </h2>
-            <p className="mt-4 text-sm text-white/60">
+            <p className="mt-4 text-sm text-white/70">
               CliniCarbon gives your team the definitive healthcare carbon accounting reference — auditable, complete, and always current.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={LS_INDIVIDUAL_URL}
-                className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-md bg-white px-8 text-sm font-semibold text-navy transition-colors hover:bg-gray-100"
+                className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-sm px-8 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-opacity hover:opacity-90"
+                style={{ background: '#D4A84A', color: '#1F3A2E' }}
               >
                 Get the 2026 Reference →
               </a>
               <Link
                 href="/contact"
-                className="inline-flex h-12 items-center text-sm font-medium text-white/60 transition-colors hover:text-white"
+                className="inline-flex h-12 items-center text-sm font-medium text-white/70 transition-colors hover:text-white"
               >
                 Questions? nick@lighthousehlth.com
               </Link>

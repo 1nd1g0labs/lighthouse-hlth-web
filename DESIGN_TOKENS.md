@@ -1,151 +1,264 @@
-# Design Tokens Reference
+# Design Tokens Reference — Alpine Scientific
 
-**Source of truth:** `packages/ui/tailwind.config.js`
-
-This document is a concise reference. All values here are defined in `tailwind.config.js` and available as Tailwind utility classes (e.g., `bg-primary-500`, `text-app-body`).
-
----
-
-## Color Palette
-
-### Primary — Deep Teal
-
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `primary-500` | `#057C8B` | Main buttons, links, charts, primary actions |
-| `primary-soft-500` | `#0E9BA7` | Hovers, secondary emphasis, gradients |
-
-### Secondary — Sustainability Green
-
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `sustainability-500` | `#16A34A` | Positive metrics, success states, reduced emissions |
-| `lime-500` | `#A3E635` | Accent highlights, gradient terminus (use sparingly) |
-
-### Semantic
-
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `amber-500` | `#F97316` | Warnings, alerts, attention needed |
-| `critical-600` | `#DC2626` | Errors, high emissions, critical alerts |
-| `info-500` | `#3B82F6` | Informational states |
-
-### Surfaces & Text
-
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `canvas` | `#F3F5F7` | Page backgrounds |
-| `surface` | `#FFFFFF` | Cards, panels |
-| `surface-sunken` | `#EDF2F7` | Inset areas |
-| `border-subtle` | `#E2E8F0` | Dividers, card borders |
-| `text-main` | `#0F172A` | Primary content, headings |
-| `text-secondary` | `#475569` | Secondary content |
-| `text-muted` | `#64748B` | Labels, tertiary content |
-| `text-disabled` | `#94A3B8` | Disabled states |
-| `text-inverse` | `#FFFFFF` | Text on dark backgrounds |
+**Version 2.0.0** · Last updated: 2026-04-25
+**Source of truth:** `packages/ui/tailwind.config.js` (consumed by all apps via preset)
+**Migration plan:** `docs/superpowers/plans/2026-04-25-alpine-scientific-tokens.md`
 
 ---
 
-## GHG Emission Category Colors
+## Brand Direction
 
-Follows [GHG Protocol](https://ghgprotocol.org/) standards. All meet WCAG 2.1 AA contrast (4.5:1+).
+Alpine Scientific is the Lighthouse HLTH visual system. RMI-meets-clinical-audit. Forest authority, aspen restraint, hairline rigor. The previous Luminous Climate Clinical (Journal) palette has been retired — this is a clean break, not a soft deprecation. There is no Inter, no teal, no lighthouse beam gradient.
 
-| Category | Token | Hex | Use Case |
-|----------|-------|-----|----------|
-| Scope 1 — Direct | `scope1` | `#D97706` | On-site combustion, fleet, fugitive emissions |
-| Scope 2 — Energy | `scope2` | `#2563EB` | Purchased electricity, steam, chilled water |
-| Scope 3 — Supply Chain | `scope3` | `#0D9488` | Goods, services, waste, travel |
-| Waste | `waste` | `#059669` | Waste management (Scope 3 subset) |
-
-Each category includes variant tokens: `{token}-light`, `{token}-dark`, `{token}-bg`, `{token}-border`.
-
-Tailwind utility examples:
-```html
-<div class="bg-scope1 text-white">Scope 1</div>
-<div class="bg-scope2-light text-scope2-dark">Energy</div>
-<div class="border border-scope3-border">Supply Chain</div>
-```
+The system aims for the look of a peer-reviewed sustainability journal: serif headlines (Fraunces), monospace metrics (JetBrains Mono), neutral paper surfaces, hairline borders, and a single restrained gold accent (aspen) reserved for action.
 
 ---
 
-## Gradients
+## Color System
 
-```css
-/* Primary CTA — hero buttons */
---lh-gradient-lighthouse-beam: linear-gradient(135deg, #0E9BA7 0%, #16A34A 40%, #A3E635 100%);
+### Semantic aliases — what consumers reference
 
-/* Secondary */
---lh-gradient-primary: linear-gradient(135deg, #057C8B 0%, #0E9BA7 100%);
+These are the names you should use in component code. Their values changed from Journal to Alpine; their CSS var names did not.
 
-/* Success state (app only) */
---lh-gradient-success: linear-gradient(135deg, #16A34A 0%, #A3E635 100%);
-```
+| Alias | Resolves to | Hex | Use for |
+|---|---|---|---|
+| `primary` | forest | `#1F3A2E` | Primary brand authority, dark surfaces, headings on light bg |
+| `secondary` | moss | `#4A6B4F` | Supporting UI, nav inactive, success states |
+| `accent` | aspen | `#D4A84A` | **CTA / focus / key callout. Reserved.** |
+| `info` | glacier | `#5B8FA8` | Data-viz blue, informational callouts |
+| `critical` | ember | `#C4633D` | Errors, critical warnings, high-impact metrics |
+| `surface` | paper | `#F7F3E8` | **Dominant card / section surface** |
+| `surface-elevated` | white | `#FFFFFF` | Modals and popovers only |
+| `canvas` | bone | `#EFE9DC` | Page background (full-bleed only) |
+| `text-primary` | slate | `#2A2E2A` | Body text, headings on light surfaces |
+| `text-secondary` | stone | `#6B6F66` | Meta text, captions, secondary labels |
+| `border` | line | `#D7CFBD` | Hairline borders (the default rule everywhere) |
+
+### Alpine palette ramps
+
+Each Alpine family ships full 50–900 ramps, mirroring the previous shape so utilities like `bg-forest-100`, `text-aspen-700`, `border-glacier-300` work everywhere.
+
+**Forest** — primary brand authority
+
+| 50 | 100 | 200 | 300 | 400 | **500** | 600 | 700 | 800 | 900 |
+|---|---|---|---|---|---|---|---|---|---|
+| `#EAEFEC` | `#CFD9D2` | `#9FB3A6` | `#6F8C7A` | `#456553` | **`#1F3A2E`** | `#1A3127` | `#142720` | `#0F1D18` | `#091310` |
+
+**Moss** — secondary, supporting UI
+
+| 50 | 100 | 200 | 300 | 400 | **500** | 600 | 700 | 800 | 900 |
+|---|---|---|---|---|---|---|---|---|---|
+| `#EEF1EE` | `#D8E0DA` | `#B2C2B5` | `#8BA391` | `#67866D` | **`#4A6B4F`** | `#3D5A41` | `#314833` | `#243625` | `#172418` |
+
+**Aspen** — accent / CTA / focus (reserved)
+
+| 50 | 100 | 200 | 300 | 400 | **500** | 600 | 700 | 800 | 900 |
+|---|---|---|---|---|---|---|---|---|---|
+| `#FCF6E5` | `#F8EBC2` | `#F0D685` | `#E5C162` | `#DCB453` | **`#D4A84A`** | `#B58E36` | `#8E6F28` | `#67501C` | `#403211` |
+
+**Glacier** — data-viz blue
+
+| 50 | 100 | 200 | 300 | 400 | **500** | 600 | 700 | 800 | 900 |
+|---|---|---|---|---|---|---|---|---|---|
+| `#EEF4F7` | `#D5E2EA` | `#ADC6D5` | `#85AAC0` | `#6E9CB4` | **`#5B8FA8`** | `#477489` | `#365A6B` | `#26414D` | `#172830` |
+
+**Ember** — critical
+
+| 50 | 100 | 200 | 300 | 400 | **500** | 600 | 700 | 800 | 900 |
+|---|---|---|---|---|---|---|---|---|---|
+| `#F8ECE5` | `#EFD3C2` | `#E0A88E` | `#D17D5A` | `#CB6E47` | **`#C4633D`** | `#A2502E` | `#7E3D22` | `#5A2B17` | `#36190C` |
+
+### Neutrals (flat, not ramped)
+
+| Token | Hex | Use |
+|---|---|---|
+| `bone` | `#EFE9DC` | Full-bleed page canvas |
+| `paper` | `#F7F3E8` | Card surfaces, section backgrounds |
+| `slate` | `#2A2E2A` | Text primary |
+| `stone` | `#6B6F66` | Text secondary, emphatic borders |
+| `line` | `#D7CFBD` | Hairline borders |
+
+### Where to use what — usage rules
+
+These are not suggestions. They are how the system stays coherent.
+
+- **Aspen is reserved.** CTAs, focus rings, key callouts. Do not use it as a fill color, body text, supportive accent, or "make this pop" tool. If aspen appears in three places on one screen, two of them are wrong.
+- **Forest is the only acceptable dark surface.** No navy, no `slate-900`, no near-black. Footer, hero overlays, dark nav — all forest.
+- **Paper is the dominant surface.** Cards, sections, panels — paper. Bone is reserved for the full-bleed page canvas behind those cards. Pure white is for modals and popovers only — not for a "lighter card."
+- **Hairline borders carry the structure.** Use `border-line` (or `.border-hairline`). Avoid heavy 2px borders. Avoid colored borders unless encoding meaning (status, scope).
+- **Stone for body-secondary, slate for body-primary.** Don't reach for grayscale ramps. The neutral system is intentional.
+
+### GHG scope colors — retuned to Alpine
+
+Per Nick's 2026-04-25 direction, scope encoding moved from the Journal palette onto the Alpine ramp for system cohesion. This breaks chart memory across the prior /audit deck and any in-flight report templates — call it out when reviewing visual diffs.
+
+| Scope | Token | Color | Hex |
+|---|---|---|---|
+| Scope 1 (Direct combustion) | `scope1` | moss | `#4A6B4F` |
+| Scope 2 (Grid energy) | `scope2` | forest | `#1F3A2E` |
+| Scope 3 (Supply chain) | `scope3` | aspen | `#D4A84A` |
+| Waste | `waste` | glacier | `#5B8FA8` |
+
+Each scope token also exposes `-bg`, `-light`, `-dark`, `-border` variants for badges and chart fills (see `packages/ui/src/tokens/colors.ts`).
 
 ---
 
 ## Typography
 
-### Font Stack
+### Type stack
 
-```css
---lh-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
---lh-font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+| Role | Family | CSS var | Used for |
+|---|---|---|---|
+| Display | Fraunces (serif) | `--font-display` | h1, h2, h3 only |
+| Body | Geist (sans) | `--font-body` | h4–h6, paragraphs, UI labels, buttons |
+| Mono | JetBrains Mono | `--font-mono` | Metrics, timestamps, citations, eyebrow labels |
+
+Fraunces is loaded via `next/font/google` from `apps/web/app/layout.tsx`. Geist comes from the `geist/font/sans` npm package and is re-aliased to `--font-body`. JetBrains Mono comes from `next/font/google`. No `@import` font loading anywhere — all self-hosted via Next's font pipeline.
+
+### Marketing scale (lighthousehlth.com)
+
+| Token | Size | Family | Notes |
+|---|---|---|---|
+| `text-display-hero` | 64px | Fraunces 500 | Optional landing-page hero |
+| `text-h1` | **48px** | Fraunces 500 | Hero / page title (retuned from Journal's 54px) |
+| `text-h2` | 38px | Fraunces 500 | Section title |
+| `text-h3` | 30px | Fraunces 500 | Subsection |
+| `text-h4` | 24px | Geist 600 | Card header — switches to Geist (no Fraunces below h3) |
+| `text-h5` | 20px | Geist 600 | |
+| `text-h6` | 18px | Geist 600 | |
+| `text-body-xl` | 20px | Geist 400 | Lead paragraph |
+| `text-body-lg` | 18px | Geist 400 | Large body |
+| `text-body` | 16px | Geist 400 | Standard body |
+| `text-body-sm` | 14px | Geist 400 | Secondary body |
+
+Letter-spacing on Fraunces headings is softer than Inter's: h1 lands at `-0.03em` (was `-0.045em` on Inter).
+
+### App scale (app.lighthousehlth.com)
+
+Dense scale optimized for dashboards. Same shape as the Journal app scale; no size changes.
+
+- `text-app-page-title` 32px Geist 600
+- `text-app-card-title` 20px Geist 600
+- `text-app-body` 14px Geist 400 (default body for app)
+- `text-app-metric` 28px **JetBrains Mono** 500
+- `text-app-metric-hero` 36px **JetBrains Mono** 500
+- `text-app-eyebrow` 11px **JetBrains Mono** 500 uppercase 0.16em tracking
+
+### Rules
+
+- Fraunces only on h1–h3. Never on body, never on UI controls, never on numbers.
+- Mono on metrics, timestamps, citations, eyebrow labels.
+- Geist on everything else.
+
+---
+
+## Motifs
+
+These five patterns appear across the brand. Each has a single canonical home so duplication doesn't drift.
+
+| Motif | Canonical | Token / class |
+|---|---|---|
+| Topographic page background | `styles.css` utility | `.bg-topo` — radial aspen + glacier whispers on bone |
+| Rise-in entrance | Tailwind animation | `animate-rise-in` (480ms cubic-bezier(0.2, 0.8, 0.2, 1)) |
+| Hairline border | Tailwind / styles utility | `border-line`, `.border-hairline` |
+| Mono uppercase eyebrow | `.eyebrow` component utility | 11px JetBrains Mono, 0.16em tracking, uppercase, stone |
+| Aspen focus ring | Base layer + `shadow-focus` | `*:focus-visible` outlines aspen 2px / `shadow-focus` |
+
+The Alpine easing curve `cubic-bezier(0.2, 0.8, 0.2, 1)` is exposed as `ease-alpine` in Tailwind and `--lh-ease-alpine` in CSS. The standard `easeOut` curve is preserved for components that rely on the Material-style snap.
+
+### Eyebrow example
+
+```tsx
+<span className="eyebrow">Operating Carbon · 2026 Q2</span>
 ```
 
-Inter is used for all UI text. JetBrains Mono is used sparingly for numeric KPI values.
+### Topographic background
 
-### Marketing Scale (lighthousehlth.com)
-
-| Token | Size | Line Height | Letter Spacing |
-|-------|------|-------------|----------------|
-| `text-h1` | 54px | 1.2em | -0.045em |
-| `text-h2` | 42px | 1.25em | -0.04em |
-| `text-h3` | 38px | 1.25em | -0.03em |
-| `text-h4` | 32px | 1.3em | -0.025em |
-| `text-body-xl` | 20px | 1.5em | 0 |
-| `text-body-lg` | 18px | 1.55em | 0 |
-| `text-body` | 16px | 1.6em | 0 |
-| `text-body-sm` | 14px | 1.65em | 0 |
-
-### App Scale (app.lighthousehlth.com)
-
-| Token | Size | Usage |
-|-------|------|-------|
-| `text-app-page-title` | 32px | Dashboard page titles |
-| `text-app-card-title` | 20px | Card titles |
-| `text-app-body` | 14px | Primary body text |
-| `text-app-body-sm` | 13px | Secondary text, metadata |
-| `text-app-body-xs` | 12px | Timestamps, tertiary |
-| `text-app-metric-hero` | 36px | Hero KPI values (mono) |
-| `text-app-metric` | 28px | Standard KPI values (mono) |
-| `text-app-metric-sm` | 20px | Secondary metrics (mono) |
-| `text-app-table-header` | 12px | Table headers (uppercase) |
-| `text-app-label` | 12px | Labels |
+```tsx
+<section className="bg-topo min-h-screen">
+  {/* page contents float over the topo motif */}
+</section>
+```
 
 ---
 
-## Spacing
+## Beam Mark
 
-Base unit: 4px (Tailwind default scale).
+The Lighthouse beam mark is the parent-brand icon. The Alpine specification:
 
-| Use | Tailwind values | Pixels |
-|-----|-----------------|--------|
-| Tight | `2`, `3`, `4` | 8, 12, 16px |
-| Standard | `4`, `6`, `8` | 16, 24, 32px |
-| Generous | `8`, `12`, `16` | 32, 48, 64px |
+- **Background:** forest `#1F3A2E`
+- **Mark stroke:** aspen `#D4A84A`
+- **Stroke width:** 2.8 (at 32px viewBox)
+- **Geometry:** unchanged from prior — house silhouette + central beam + horizontal bar
 
----
-
-## Border Radius
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| `rounded-sm` | 4px | Small elements |
-| `rounded` | 8px | Standard |
-| `rounded-lg` | 12px | App buttons |
-| `rounded-xl` | 16px | Cards, panels |
-| `rounded-full` | 999px | Pill buttons (marketing CTAs) |
+Implementation: `apps/web/app/icon.tsx`. This is the favicon and Open Graph mark. Do not invert (no aspen background, no forest mark) without product approval.
 
 ---
 
-*Proprietary and Confidential — © 2025 Indigo Labs LLC. All rights reserved.*
+## Spacing, Radii, Shadows
+
+### Spacing
+4px base unit. Scale is unchanged from Journal.
+
+### Border Radius
+Unchanged. `rounded-sm` (4px) → `rounded-3xl` (24px) + `rounded-full`.
+
+### Shadows
+**Single card-elevation tier.** The neumorphic stack from Journal (`shadow-soft`, `shadow-card-hover`, `shadow-button`, `shadow-kpi-card`, `shadow-facility-node`, all `shadow-inset-*`) has been removed. What's left:
+
+| Token | Use |
+|---|---|
+| `shadow-card` | The only card-tier shadow. Pair with `border-line`. |
+| `shadow-dropdown` | Popovers, select menus |
+| `shadow-modal` | Modals, drawers |
+| `shadow-tooltip` | Tooltips |
+| `shadow-toast` | Toasts |
+| `shadow-focus` | Aspen focus ring |
+| `shadow-focus-offset` | Aspen ring with paper offset (busy backgrounds) |
+| `shadow-focus-error` | Ember ring for validation errors |
+
+Hairline borders carry the visual structure that neumorphic shadows used to.
+
+---
+
+## Migration Notes
+
+### Removed (clean break, no soft-deprecation period)
+
+The following tokens have been deleted from `packages/ui/src/tokens/colors.ts`, `tailwind.config.js`, and `styles.css`:
+
+- `primary-soft` ramp and CSS vars
+- `sustainability` ramp (replaced by moss + the `secondary` semantic alias)
+- `lime` ramp (Lighthouse Beam accent)
+- `lighthouseBeam`, `gradient-success`, `gradient-canvas`, `gradient-sustainability` gradients
+- All neumorphic shadow variants (`soft`, `softSm`, `softLg`, `inset*`, `kpiCard`, `facilityNode`, `card-hover`, `button*`, `input*`, `nav`, `contextPanel`)
+- The amber ramp as a brand token (Tailwind core `amber-*` is still available)
+- `apps/web/tailwind.config.ts` local overrides: `navy`, the Journal teal `primary` ramp, Journal `canvas`, `product-carbon`, `product-footprint`, `product-capital`
+
+### Kept
+
+- `secondary` as a generic semantic alias (now resolves to moss)
+- GHG scope tokens (retuned to Alpine values, names unchanged)
+- App scale typography sizes (sizes preserved, families changed)
+- All spacing, radius, z-index tokens
+
+### What this affects
+
+- The `/audit` page recolors automatically — its consumer reads the same semantic tokens, retuned scope colors will apply.
+- The marketing pages (`/`, `/carbon`, `/contact`) had local Journal classes (`bg-navy`, `text-product-carbon`, `bg-primary-soft`) which were swept to Alpine equivalents (`bg-forest`, `text-forest`/`text-glacier`/`text-aspen`, `bg-forest-700`).
+- Components in `packages/ui/src/components/**` that referenced `secondary-500` (Card sustainability variant, Alert sustainability variant, Progress sustainability variant) continue to work — `secondary` resolves to moss.
+
+---
+
+## See also
+
+- `packages/ui/src/tokens/` — TypeScript token source
+- `packages/ui/src/styles.css` — CSS custom properties + component utilities
+- `packages/ui/dist/tokens/tokens.css` — generated CSS for non-React consumers (Framer, plain HTML)
+- `apps/web/app/layout.tsx` — `next/font` wiring
+- `docs/superpowers/plans/2026-04-25-alpine-scientific-tokens.md` — full migration plan
+
+---
+
+**Proprietary and Confidential**
+© 2026 Indigo Labs LLC. All rights reserved.

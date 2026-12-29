@@ -25,7 +25,7 @@ function TopoBackground() {
 
 export default function ContactPage() {
   return (
-    <div className="relative flex min-h-[80vh] items-center justify-center bg-navy px-6 py-20">
+    <div className="relative flex min-h-[80vh] items-center justify-center bg-forest px-6 py-20">
       <TopoBackground />
       <div className="absolute left-[60%] top-[55%] h-2 w-2 rounded-full bg-sustainability shadow-[0_0_12px_rgba(22,163,74,0.4)]" />
       <div className="relative z-10 w-full max-w-lg rounded-xl bg-white/95 p-8 shadow-2xl backdrop-blur">

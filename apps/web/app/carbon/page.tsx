@@ -5,7 +5,7 @@ import { FadeIn, StaggerChildren, StaggerItem } from '@/components/motion';
 import { Database, Shield, RefreshCw, Globe, FileSpreadsheet, Tag, Layers, Stethoscope, CheckCircle, ChevronDown } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'CliniCarbon — Healthcare Emission Factor Reference | Lighthouse HLTH',
+  title: 'CliniCarbon — Healthcare Emission Factor Reference',
   description: '1,413 audit-ready emission factors from EPA eGRID, GHG Emission Factors Hub, and USEEIO Supply Chain Factors — curated, healthcare-tagged, and provenance-documented. Built for carbon consultants and health systems.',
   openGraph: {
     title: 'CliniCarbon — Healthcare Emission Factor Reference',
@@ -79,21 +79,21 @@ export default function CarbonPage() {
       <script src="https://assets.lemonsqueezy.com/lemon.js" defer />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-navy to-primary/80 px-6 py-20 text-white md:py-28">
+      <section className="relative overflow-hidden bg-canvas px-6 py-20 text-forest md:py-28">
         <div className="mx-auto max-w-7xl lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <FadeIn>
-              <span className="inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone">
                 Edition 2026.1 — Updated March 2026
               </span>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <h1 className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 font-display text-3xl font-medium tracking-tight text-forest sm:text-4xl lg:text-5xl">
                 The emission factor reference built for healthcare carbon accounting.
               </h1>
             </FadeIn>
             <FadeIn delay={0.2}>
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+              <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-stone sm:text-base">
                 1,413 audit-ready emission factors from EPA eGRID, GHG Emission Factors Hub, and USEEIO Supply Chain Factors — curated, healthcare-tagged, and provenance-documented in a single workbook.
               </p>
             </FadeIn>
@@ -101,20 +101,21 @@ export default function CarbonPage() {
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a
                   href={LS_INDIVIDUAL_URL}
-                  className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-md bg-white px-8 text-sm font-semibold text-navy transition-colors hover:bg-gray-100"
+                  className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-sm bg-aspen px-8 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-aspen-600"
                 >
-                  Get the 2026 Reference — $750/year
+                  Get the 2026 Reference →
                 </a>
                 <Link
                   href="#pricing"
-                  className="inline-flex h-12 items-center justify-center rounded-md border border-white/30 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                  className="inline-flex h-12 items-center justify-center text-sm font-medium text-stone underline decoration-line underline-offset-4 transition-colors hover:text-forest hover:decoration-forest"
                 >
-                  See Pricing
+                  See pricing
                 </Link>
               </div>
             </FadeIn>
           </div>
         </div>
+        <div className="mx-auto mt-16 max-w-7xl border-b border-line lg:px-8" />
       </section>
 
       {/* Stats bar */}
@@ -128,7 +129,7 @@ export default function CarbonPage() {
           ].map((stat, i) => (
             <FadeIn key={stat.label} delay={i * 0.1}>
               <div>
-                <p className="font-display text-2xl font-bold text-navy">{stat.value}</p>
+                <p className="font-display text-2xl font-bold text-forest">{stat.value}</p>
                 <p className="text-xs font-medium text-gray-400">{stat.label}</p>
               </div>
             </FadeIn>
@@ -235,7 +236,7 @@ export default function CarbonPage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {audiences.map((a) => (
                 <div key={a.label} className="rounded-lg border border-border-subtle p-5">
-                  <p className="text-sm font-semibold text-navy">{a.label}</p>
+                  <p className="text-sm font-semibold text-forest">{a.label}</p>
                   <p className="mt-1 text-sm text-text-muted">{a.detail}</p>
                 </div>
               ))}
@@ -257,7 +258,7 @@ export default function CarbonPage() {
             <div className="flex h-full flex-col rounded-2xl border border-border-subtle bg-white p-8 transition-all duration-300 hover:shadow-card">
               <p className="text-xs font-bold uppercase tracking-widest text-primary">Individual</p>
               <div className="mt-4 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-navy">$750</span>
+                <span className="text-4xl font-extrabold text-forest">$750</span>
                 <span className="text-sm text-text-muted">/year</span>
               </div>
               <p className="mt-3 text-sm text-text-muted">Single user license for consultants and individual practitioners.</p>
@@ -271,7 +272,7 @@ export default function CarbonPage() {
               </ul>
               <a
                 href={LS_INDIVIDUAL_URL}
-                className="lemonsqueezy-button mt-8 block rounded-md bg-navy px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-navy/90"
+                className="lemonsqueezy-button mt-8 block rounded-md bg-forest px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-forest/90"
               >
                 Get Started →
               </a>
@@ -284,7 +285,7 @@ export default function CarbonPage() {
               </span>
               <p className="text-xs font-bold uppercase tracking-widest text-primary">Team</p>
               <div className="mt-4 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-navy">$2,500</span>
+                <span className="text-4xl font-extrabold text-forest">$2,500</span>
                 <span className="text-sm text-text-muted">/year</span>
               </div>
               <p className="mt-3 text-sm text-text-muted">Up to 5 seats for sustainability teams and consulting firms.</p>
@@ -298,7 +299,7 @@ export default function CarbonPage() {
               </ul>
               <a
                 href={LS_TEAM_URL}
-                className="lemonsqueezy-button mt-8 block rounded-md bg-primary px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-soft"
+                className="lemonsqueezy-button mt-8 block rounded-md bg-primary px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-forest-700"
               >
                 Get Started →
               </a>
@@ -329,22 +330,22 @@ export default function CarbonPage() {
 
       {/* Final CTA */}
       <FadeIn>
-        <section className="bg-gradient-to-br from-navy to-primary px-6 py-16 text-center text-white">
+        <section className="bg-forest px-6 py-16 text-center text-bone">
           <div className="mx-auto max-w-2xl">
-            <h2 className="font-display text-h4 font-semibold md:text-h3">Stop assembling emission factors from scratch.</h2>
-            <p className="mt-4 text-sm text-white/70">
+            <h2 className="font-display text-h4 font-medium text-bone md:text-h3">Stop assembling emission factors from scratch.</h2>
+            <p className="mt-4 text-sm text-bone/70">
               CliniCarbon gives your team the definitive healthcare carbon accounting reference — auditable, complete, and always current.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={LS_INDIVIDUAL_URL}
-                className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-md bg-white px-8 text-sm font-semibold text-navy transition-colors hover:bg-gray-100"
+                className="lemonsqueezy-button inline-flex h-12 items-center justify-center rounded-sm bg-aspen px-8 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-aspen-600"
               >
                 Get the 2026 Reference →
               </a>
               <Link
                 href="mailto:nick@lighthousehlth.com"
-                className="inline-flex h-12 items-center justify-center text-sm font-medium text-white/70 transition-colors hover:text-white"
+                className="inline-flex h-12 items-center justify-center text-sm font-medium text-bone/70 transition-colors hover:text-bone"
               >
                 Questions? nick@lighthousehlth.com
               </Link>

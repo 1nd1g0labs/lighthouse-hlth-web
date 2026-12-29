@@ -1,21 +1,35 @@
 import type { Metadata } from 'next';
-import { Inter, Newsreader } from 'next/font/google';
+import { Fraunces, JetBrains_Mono } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
 import { Nav } from '@/components/nav';
 import { Footer } from '@/components/footer';
 import { getOrganizationJsonLd } from '@/lib/metadata';
 import './globals.css';
 
-const inter = Inter({
+// Alpine Scientific type stack:
+//   --font-display → Fraunces (h1–h3 only)
+//   --font-body    → Geist (everything else)
+//   --font-mono    → JetBrains Mono (metrics, eyebrows, citations)
+//
+// CSS var names match the design system tokens in packages/ui.
+
+const fraunces = Fraunces({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-inter',
+  weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
 });
 
-const newsreader = Newsreader({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-serif',
+  weight: ['400', '500'],
+  variable: '--font-mono',
 });
+
+// Geist (npm `geist/font/sans`) exposes `--font-geist-sans`. We re-alias it to
+// `--font-body` via inline style on <html> below so consumers reference the
+// design-system var name. Note: `GeistSans.variable` is the className that
+// declares `--font-geist-sans`; we add a CSS rule to mirror it as `--font-body`.
 
 export const metadata: Metadata = {
   title: {
@@ -40,7 +54,20 @@ export default function RootLayout({
   const jsonLd = getOrganizationJsonLd();
 
   return (
-    <html lang="en" className={`${inter.variable} ${newsreader.variable}`}>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${GeistSans.variable} ${jetbrainsMono.variable}`}
+      // Re-alias the next/font CSS variables onto the design-system names.
+      // The /audit page also references the next/font names directly
+      // (--font-fraunces, --font-geist-sans, --font-jetbrains-mono); both
+      // namespaces resolve so cross-cutting CSS keeps working during the
+      // Alpine token migration.
+      style={{
+        ['--font-body' as string]: 'var(--font-geist-sans)',
+        ['--font-fraunces' as string]: 'var(--font-display)',
+        ['--font-jetbrains-mono' as string]: 'var(--font-mono)',
+      }}
+    >
       <head>
         <script
           type="application/ld+json"

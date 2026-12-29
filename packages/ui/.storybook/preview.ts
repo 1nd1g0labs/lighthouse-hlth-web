@@ -11,20 +11,12 @@ const preview: Preview = {
       },
     },
     backgrounds: {
-      default: 'light',
+      default: 'bone',
       values: [
-        {
-          name: 'light',
-          value: '#FFFFFF',
-        },
-        {
-          name: 'gray',
-          value: '#F9FAFB',
-        },
-        {
-          name: 'dark',
-          value: '#111827',
-        },
+        { name: 'bone',    value: '#EFE9DC' }, // Alpine page canvas
+        { name: 'paper',   value: '#F7F3E8' }, // Alpine card surface
+        { name: 'forest',  value: '#1F3A2E' }, // Inverted lockup / hero
+        { name: 'white',   value: '#FFFFFF' }, // Modal context
       ],
     },
     docs: {
