@@ -9,10 +9,11 @@ const TITLE = 'Colorado Medicaid Directory Readout';
 const FIRST_READOUT = 'The first readout covers January 2027.';
 
 export function generateMetadata(): Metadata {
-  const base =
-    "A monthly readout on Colorado's public Medicaid provider search: about 40 listings, checked by phone, counts only.";
+  // Until the first issue is out, the description must not read as if a call has been made.
   const description =
-    getAllIssues().length > 0 ? base : `${base} ${FIRST_READOUT}`;
+    getAllIssues().length > 0
+      ? "A monthly readout on Colorado's public Medicaid provider search: about 40 listings, checked by phone, counts only."
+      : "A monthly readout on Colorado's public Medicaid provider search, starting with January 2027: about 40 listings, each office phoned, counts only.";
   const url = `${SITE_URL}/colorado-medicaid-directory`;
 
   return {
