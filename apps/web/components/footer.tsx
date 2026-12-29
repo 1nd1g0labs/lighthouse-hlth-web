@@ -26,6 +26,9 @@ export function Footer() {
             <Link href="/colorado-playbook" className="transition-colors hover:text-white">
               Colorado Playbook
             </Link>
+            <Link href="/colorado-medicaid-directory" className="transition-colors hover:text-white">
+              Medicaid Directory Readout
+            </Link>
             <Link href="/blog" className="transition-colors hover:text-white">
               Editorial
             </Link>

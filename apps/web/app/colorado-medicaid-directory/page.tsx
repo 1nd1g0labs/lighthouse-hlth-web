@@ -1,0 +1,118 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { Section } from '@/components/section';
+import { Markdown } from '@/components/markdown';
+import { getAllIssues, getMethod, monthLabel } from '@/lib/readouts';
+
+const SITE_URL = 'https://www.lighthousehlth.com';
+const TITLE = 'Colorado Medicaid Directory Readout';
+const FIRST_READOUT = 'The first readout covers January 2027.';
+
+export function generateMetadata(): Metadata {
+  const base =
+    "A monthly readout on Colorado's public Medicaid provider search: about 40 listings, checked by phone, counts only.";
+  const description =
+    getAllIssues().length > 0 ? base : `${base} ${FIRST_READOUT}`;
+  const url = `${SITE_URL}/colorado-medicaid-directory`;
+
+  return {
+    title: TITLE,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: TITLE,
+      description,
+      url,
+      siteName: 'Lighthouse HLTH',
+      type: 'website',
+    },
+  };
+}
+
+const eyebrow =
+  'font-mono text-[11px] uppercase tracking-[0.16em] text-stone';
+
+export default function ReadoutPage() {
+  const [latest, ...earlier] = getAllIssues();
+  const method = getMethod();
+
+  return (
+    <Section className="bg-canvas">
+      <article className="mx-auto max-w-3xl">
+        <header className="mb-10 border-b border-line pb-6">
+          <div className={eyebrow}>Colorado · Medicaid provider search</div>
+          <h1 className="mt-3 font-display text-h2 font-medium text-forest">
+            {TITLE}
+          </h1>
+          <p className="mt-4 text-body-lg text-stone">
+            When the state&apos;s search shows a provider as accepting new
+            patients, how often does that office say it is taking new Medicaid
+            patients?
+          </p>
+        </header>
+
+        {latest ? (
+          <section aria-labelledby="latest-readout" className="mb-14">
+            <div className={eyebrow}>
+              Latest readout{latest.date ? ` · ${latest.date}` : ''}
+            </div>
+            <h2
+              id="latest-readout"
+              className="mt-2 font-display text-h3 font-medium text-forest"
+            >
+              {latest.title}
+            </h2>
+            {latest.excerpt && (
+              <p className="mt-3 mb-6 text-body-lg text-stone">
+                {latest.excerpt}
+              </p>
+            )}
+            <Markdown nested>{latest.content}</Markdown>
+          </section>
+        ) : (
+          <p className="mb-14 text-body-lg text-slate">{FIRST_READOUT}</p>
+        )}
+
+        <section
+          id="method"
+          aria-labelledby="method-heading"
+          className="scroll-mt-24 border-t border-line pt-10"
+        >
+          <h2
+            id="method-heading"
+            className="mb-6 font-display text-h3 font-medium text-forest"
+          >
+            How the readout is made
+          </h2>
+          <Markdown nested>{method}</Markdown>
+        </section>
+
+        {earlier.length > 0 && (
+          <section
+            aria-labelledby="earlier-readouts"
+            className="mt-14 border-t border-line pt-10"
+          >
+            <h2
+              id="earlier-readouts"
+              className="mb-4 font-display text-h3 font-medium text-forest"
+            >
+              Earlier readouts
+            </h2>
+            <ul className="space-y-2 text-body text-slate">
+              {earlier.map((issue) => (
+                <li key={issue.month}>
+                  <Link
+                    href={`/colorado-medicaid-directory/${issue.month}`}
+                    className="text-forest underline decoration-aspen decoration-2 underline-offset-4 hover:decoration-forest"
+                  >
+                    {monthLabel(issue.month)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </article>
+    </Section>
+  );
+}
