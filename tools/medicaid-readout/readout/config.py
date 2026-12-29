@@ -19,3 +19,6 @@ RADIUS_LADDER = (10, 30, 50, 100)
 
 # The month whose draw uses result position 1.
 FIRST_MONTH = "2027-01"
+
+# The smallest group of listings a figure may rest on. Smaller groups are not published.
+MIN_GROUP = 10

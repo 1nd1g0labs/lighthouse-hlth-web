@@ -2,6 +2,7 @@ import shlex
 import unittest
 from pathlib import Path
 
+from readout import config
 from readout.config import RADIUS_LADDER, ZIPS
 from readout.draw import slots_for
 
@@ -149,6 +150,30 @@ class OfficeSummaryTest(unittest.TestCase):
         for needle in ("TWO OR THREE PLAIN SENTENCES", "COUNTS OR GENERAL STATEMENTS ONLY", "NO QUOTATIONS",
                        "NOTHING THAT COULD IDENTIFY AN OFFICE", "NOTHING THAT READS AS AN OFFER"):
             self.assertIn(needle, template)
+
+
+class HeldBackFiguresTest(unittest.TestCase):
+    def setUp(self):
+        self.method = " ".join((ROOT / "docs/method.md").read_text().split())
+
+    def test_method_says_the_draw_can_be_repeated_and_what_is_held_back(self):
+        self.assertIn("The draw can be repeated from this page, so a reader could find which offices were called. "
+                      "We publish no office's answers, and we hold back any figure that would show how a single "
+                      "office answered.", self.method)
+
+    def test_method_gives_the_smallest_group_the_tally_reports(self):
+        self.assertIn(f"fewer than {config.MIN_GROUP} listings", self.method)
+
+    def test_method_says_how_none_and_all_are_printed(self):
+        for phrase in ('"at most 1"', '"at least"', "no percentage"):
+            self.assertIn(phrase, self.method)
+
+    def test_method_says_why_one_missing_figure_holds_back_the_others(self):
+        for phrase in ("all four are", "worked out from the other three", "the pooled figures are held back too"):
+            self.assertIn(phrase, self.method)
+
+    def test_readme_says_how_the_excerpt_begins_when_the_last_line_is_a_range(self):
+        self.assertIn("begin the excerpt the same way", " ".join((ROOT / "README.md").read_text().split()))
 
 
 class MethodContactTest(unittest.TestCase):

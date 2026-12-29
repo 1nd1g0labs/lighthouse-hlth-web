@@ -69,6 +69,9 @@ The example month is February 2027.
 6. **Write the page.** Copy `drafts/readout-template.mdx`, replace every
    placeholder in capital letters, and paste in the month block from
    `readout.md`. Read it once more for any office or clinician name.
+   If the last line of the month block reads "at most 1" or "at least",
+   begin the excerpt the same way ("At most 1 of 40 offices ..."). Never
+   type the exact count in its place.
    Save it as
    `apps/web/content/readouts/colorado-medicaid-directory/2027-02.mdx`, counted
    from the top of this repository. The site

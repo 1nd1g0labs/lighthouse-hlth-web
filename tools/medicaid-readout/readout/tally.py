@@ -12,7 +12,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from readout.config import SPECIALTY_CODES
+from readout.config import MIN_GROUP, SPECIALTY_CODES
 from readout.draw import DRAW_RESULTS, clean, earlier_month, month_of, read_sheet, slots_for
 from readout.private import NotPrivate, data_folder
 
@@ -147,10 +147,26 @@ def _bound_percent(share: float) -> int:
     return math.floor(share * 100 + 0.5)
 
 
+def _count(part: int, whole: int) -> str:
+    """A count as it is printed. The draw can be repeated, so anyone can find which offices were called;
+    a count of none or of all would then show how each of them answered. Those two print as a range."""
+    if part == 0:
+        return "at most 1"
+    if part == whole:
+        return f"at least {whole - 1}"
+    return str(part)
+
+
+def _exact(result: Funnel) -> bool:
+    """True when the group is large enough and its last line prints as a plain count."""
+    return result.drawn >= MIN_GROUP and 0 < result.confirmed < result.drawn
+
+
 def _confirmed_text(result: Funnel) -> str:
-    """'said ... (50%, likely range 35% to 65%)', or no percentage when nothing was drawn."""
+    """'said ... (50%, likely range 35% to 65%)'. A line printed as a range carries no percentage:
+    the percentage would give the count away."""
     text = "said they are taking new Medicaid patients"
-    if result.drawn == 0:
+    if not _exact(result):
         return text
     low, high = wilson(result.confirmed, result.drawn)
     share = _share_percent(result.confirmed, result.drawn)
@@ -172,24 +188,45 @@ def render_markdown(month: str, month_rows: list[dict[str, str]], quarter_rows: 
     if other_months:
         raise ValueError(f"The sheet for {month} holds slots from {', '.join(other_months)}. Is it the right file?")
     result = funnel(month_rows)
+    if result.drawn < MIN_GROUP:
+        raise ValueError(f"{month} has {result.drawn} listings. The method does not publish a figure that rests on "
+                         f"fewer than {MIN_GROUP} listings, so there is no month block to write.")
     lines = [
         f"Of {result.drawn} listings the state's search showed as accepting new patients:",
-        f"- {result.reached} answered within two calls",
-        f"- {result.right_office} confirmed the listed provider at that office",
-        f"- {result.accepts_medicaid} said they accept Health First Colorado",
-        f"- {result.confirmed} {_confirmed_text(result)}",
+        f"- {_count(result.reached, result.drawn)} answered within two calls",
+        f"- {_count(result.right_office, result.drawn)} confirmed the listed provider at that office",
+        f"- {_count(result.accepts_medicaid, result.drawn)} said they accept Health First Colorado",
+        f"- {_count(result.confirmed, result.drawn)} {_confirmed_text(result)}",
     ]
     if result.no_listing:
         lines += ["", f"No listing within 100 miles for {_searches(result.no_listing)}."]
     if result.all_repeats:
         lines += ["", f"For {_searches(result.all_repeats)}, every listing within 100 miles was an office already drawn."]
     if len(_months(quarter_rows)) == 3:
-        pooled = funnel(quarter_rows)
         lines += ["", "## By specialty, three months pooled", ""]
-        for key, part in by_specialty(quarter_rows).items():
-            lines.append(f"- {_SPECIALTY_NAMES[key]}: {part.confirmed} of {part.drawn} {_confirmed_text(part)}")
-        lines += ["", f"Pooled over three months: {pooled.confirmed} of {pooled.drawn} {_confirmed_text(pooled)}"]
+        lines += _pooled_lines(quarter_rows)
     return "\n".join(lines) + "\n"
+
+
+def _pooled_lines(quarter_rows: list[dict[str, str]]) -> list[str]:
+    """The three month figures, less whatever would let a reader work out a figure that was held back."""
+    pooled = funnel(quarter_rows)
+    each_month = [funnel([row for row in quarter_rows if row["slot_id"][:7] == month])
+                  for month in sorted(_months(quarter_rows))]
+    if not _exact(pooled) or not all(_exact(month) for month in each_month):
+        # The pooled count less the two months printed as plain counts is the third month's count.
+        return ["Held back this month. One of the three months was printed as a range, "
+                "and the pooled figures would show the count behind it."]
+    lines = []
+    parts = by_specialty(quarter_rows)
+    if all(_exact(part) for part in parts.values()):
+        lines += [f"- {_SPECIALTY_NAMES[key]}: {part.confirmed} of {part.drawn} {_confirmed_text(part)}"
+                  for key, part in parts.items()]
+    else:
+        # The four add up to the pooled figure, so one missing line could be found from the other three.
+        lines.append("The four kinds of care are not shown separately this month. One of them would have to be "
+                     "held back, and it could be worked out from the other three.")
+    return lines + ["", f"Pooled over three months: {pooled.confirmed} of {pooled.drawn} {_confirmed_text(pooled)}"]
 
 
 def _load_month(data_root: Path, month: str) -> list[dict[str, str]]:

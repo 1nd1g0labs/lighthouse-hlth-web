@@ -46,6 +46,17 @@ def rows_for_months(months, drawn_each, confirmed_each):
     return [row for month in months for row in rows_with(drawn_each, confirmed_each, month)]
 
 
+def rows_by_specialty(month, confirmed=None, drawn=None):
+    """Ten listings for each specialty and five of them saying yes to everything, unless told otherwise."""
+    confirmed, drawn = confirmed or {}, drawn or {}
+    return [call("yes", "yes", "yes", "yes", month, specialty) if i < confirmed.get(specialty, 5)
+            else call("no", "na", "na", "na", month, specialty)
+            for specialty in SPECIALTIES for i in range(drawn.get(specialty, 10))]
+
+
+QUARTER = ("2026-11", "2026-12", "2027-01")
+
+
 def write_sheet_with(path, overrides, month="2027-01"):
     """A complete 40-row sheet (every office said yes), then `overrides` applied per slot_id."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -131,19 +142,21 @@ class TallyTest(unittest.TestCase):
         two = rows_for_months(["2026-12", "2027-01"], drawn_each=40, confirmed_each=20)
         self.assertNotIn("By specialty", render_markdown("2027-01", rows_with(40, 20), quarter_rows=two))
 
-    def test_zero_drawn_prints_no_percentage(self):
-        text = render_markdown("2027-01", [no_listing(), no_listing()], quarter_rows=[])
-        self.assertIn("Of 0 listings", text)
-        self.assertNotIn("%", text)
+    def test_a_month_with_fewer_than_ten_listings_is_refused(self):
+        for rows in ([no_listing(), no_listing()], rows_with(drawn=9, confirmed=4) + [no_listing()] * 31):
+            with self.assertRaisesRegex(ValueError, "fewer than 10 listings"):
+                render_markdown("2027-01", rows, quarter_rows=[])
 
     def test_command_writes_the_readout_and_pools_earlier_months(self):
-        for month in ("2026-11", "2026-12", "2027-01"):
-            write_sheet_with(self.tmp / month / "calls.csv", {}, month=month)
+        for month in QUARTER:
+            sterling = {f"{month}-80751-{specialty}": {"new_patients": "no"} for specialty in SPECIALTIES}
+            write_sheet_with(self.tmp / month / "calls.csv", sterling, month=month)
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(main(["2027-01"], data_root=self.tmp), 0)
         text = (self.tmp / "2027-01" / "readout.md").read_text()
-        self.assertIn("40 said they are taking new Medicaid patients (100%", text)
-        self.assertIn("Pooled over three months: 120 of 120", text)
+        self.assertIn("36 said they are taking new Medicaid patients (90%", text)
+        self.assertIn("Pooled over three months: 108 of 120", text)
+        self.assertIn("Endocrinology: 27 of 30", text)
 
     def test_command_writes_nothing_for_an_incomplete_sheet(self):
         write_sheet_with(self.tmp / "2027-01" / "calls.csv", {"2027-01-80204-pediatrics": {"reached": ""}})
@@ -158,6 +171,77 @@ class TallyTest(unittest.TestCase):
         rows = load_calls([self.tmp / "2027-02" / "calls.csv"])
         with self.assertRaisesRegex(ValueError, "2027-02"):
             render_markdown("2027-01", rows, quarter_rows=[])      # asked for January
+
+
+class HeldBackTest(unittest.TestCase):
+    """Anyone can repeat the draw and find which offices were called. A count of none or of all
+    would then show how each of them answered, so it is never printed as it is."""
+
+    def test_a_count_of_none_prints_as_at_most_1_with_no_percentage(self):
+        text = render_markdown("2027-01", rows_with(drawn=40, confirmed=0), [])
+        for line in ("- at most 1 answered within two calls", "- at most 1 confirmed the listed provider at that office",
+                     "- at most 1 said they accept Health First Colorado",
+                     "- at most 1 said they are taking new Medicaid patients\n"):
+            self.assertIn(line, text)
+        self.assertNotIn("- 0 ", text)
+        self.assertNotIn("%", text)
+
+    def test_a_count_of_every_listing_prints_as_at_least_one_fewer_with_no_percentage(self):
+        text = render_markdown("2027-01", rows_with(drawn=40, confirmed=40), [])
+        for line in ("- at least 39 answered within two calls", "- at least 39 confirmed the listed provider at that office",
+                     "- at least 39 said they accept Health First Colorado",
+                     "- at least 39 said they are taking new Medicaid patients\n"):
+            self.assertIn(line, text)
+        self.assertNotIn("- 40 ", text)
+        self.assertNotIn("%", text)
+
+    def test_only_the_lines_that_are_all_or_none_are_printed_as_ranges(self):
+        rows = [call("yes", "yes", "yes", "yes" if i < 20 else "no") for i in range(40)]
+        text = render_markdown("2027-01", rows, [])
+        self.assertIn("- at least 39 answered within two calls", text)
+        self.assertIn("- at least 39 said they accept Health First Colorado", text)
+        self.assertIn("- 20 said they are taking new Medicaid patients (50%, likely range 35% to 65%)", text)
+
+    def test_one_kind_of_care_at_none_holds_back_all_four_and_keeps_the_pooled_line(self):
+        quarter = [row for month in QUARTER for row in rows_by_specialty(month, confirmed={"endocrinology": 0})]
+        text = render_markdown("2027-01", rows_by_specialty("2027-01", confirmed={"endocrinology": 0}), quarter)
+        self.assertIn("Pooled over three months: 45 of 120", text)
+        self.assertIn("The four kinds of care are not shown separately this month.", text)
+        for name in ("Pediatrics:", "Women's care:", "Primary care:", "Endocrinology:"):
+            self.assertNotIn(name, text)
+
+    def test_one_kind_of_care_at_all_holds_back_all_four(self):
+        quarter = [row for month in QUARTER for row in rows_by_specialty(month, confirmed={"pediatrics": 10})]
+        text = render_markdown("2027-01", rows_by_specialty("2027-01", confirmed={"pediatrics": 10}), quarter)
+        self.assertIn("Pooled over three months: 75 of 120", text)
+        self.assertNotIn("Pediatrics:", text)
+        self.assertNotIn("Primary care:", text)
+
+    def test_one_kind_of_care_with_fewer_than_ten_listings_holds_back_all_four(self):
+        few = {"drawn": {"endocrinology": 3}, "confirmed": {"endocrinology": 1}}
+        quarter = [row for month in QUARTER for row in rows_by_specialty(month, **few)]
+        text = render_markdown("2027-01", rows_by_specialty("2027-01", **few), quarter)
+        self.assertIn("Pooled over three months: 48 of 99", text)
+        self.assertIn("The four kinds of care are not shown separately this month.", text)
+        self.assertNotIn("Endocrinology:", text)
+        self.assertNotIn("Pediatrics:", text)
+
+    def test_a_month_printed_as_a_range_holds_back_the_pooled_figures_while_it_is_in_the_pool(self):
+        quarter = rows_with(40, 0, "2026-11") + rows_with(40, 20, "2026-12") + rows_with(40, 20, "2027-01")
+        text = render_markdown("2027-01", rows_with(40, 20, "2027-01"), quarter)
+        self.assertIn("- 20 said they are taking new Medicaid patients (50%", text)     # January itself is exact
+        self.assertIn("## By specialty, three months pooled", text)
+        self.assertIn("Held back this month.", text)
+        self.assertNotIn("Pooled over three months:", text)     # 40 of 120 less the two exact months is November
+        self.assertNotIn("Pediatrics:", text)
+
+    def test_three_exact_months_and_four_exact_kinds_of_care_print_as_before(self):
+        quarter = [row for month in QUARTER for row in rows_by_specialty(month)]
+        text = render_markdown("2027-01", rows_by_specialty("2027-01"), quarter)
+        self.assertIn("- Endocrinology: 15 of 30 said they are taking new Medicaid patients (50%, likely range", text)
+        self.assertIn("Pooled over three months: 60 of 120 said they are taking new Medicaid patients (50%", text)
+        self.assertNotIn("Held back", text)
+        self.assertNotIn("not shown separately", text)
 
 
 class SheetChecksTest(unittest.TestCase):
