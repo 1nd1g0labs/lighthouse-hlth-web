@@ -84,6 +84,14 @@ test('the home page has one headline and sells nothing itself', () => {
   assert.doesNotMatch(home, /lemonsqueezy/i);
 });
 
+test('the home page describes itself, with nothing about past work elsewhere', () => {
+  const m = read('app/page.tsx').match(/description:\s*'([^']+)'/);
+  assert.ok(m, 'the home page has no description of its own');
+  assert.match(m[1], /^A technical reference for healthcare organizations in the United States\./);
+  assert.doesNotMatch(m[1], /deployments|100\+|hospitals|\bEU\b|Canada|previously|team behind/i);
+  assert.doesNotMatch(m[1], /\u2014|\u2013|--/);
+});
+
 test('the origin paragraph on the home page is unchanged, word for word', () => {
   const m = read('app/page.tsx').match(/Trusted roots<\/p>\s*<p[^>]*>\s*([^<]+?)\s*<\/p>/);
   assert.ok(m, 'origin paragraph not found');

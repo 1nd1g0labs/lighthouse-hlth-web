@@ -8,6 +8,7 @@ import { FadeIn, StaggerChildren, StaggerItem } from '@/components/motion';
 
 export const metadata: Metadata = {
   title: { absolute: 'Lighthouse HLTH | Technology and policy reference for US healthcare' },
+  description: 'A technical reference for healthcare organizations in the United States. Tools and data you can check, built to make care easier to get, easier to give and less costly.',
 };
 
 export default function Home() {
