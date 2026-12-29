@@ -130,17 +130,46 @@ test('a month block with every optional part loads', (t) => {
   assert.equal(getAllIssues(dir).length, 1);
 });
 
-test('a month in which nothing was drawn loads', (t) => {
-  const block = [
-    "Of 0 listings the state's search showed as accepting new patients:",
-    '- 0 answered within two calls',
-    '- 0 confirmed the listed provider at that office',
-    '- 0 said they accept Health First Colorado',
-    '- 0 said they are taking new Medicaid patients',
+// The method never prints none or all as a plain count: the draw can be repeated,
+// so such a figure would show how each office called had answered.
+function ranged(last, first = '- 29 answered within two calls') {
+  return [
+    "Of 38 listings the state's search showed as accepting new patients:",
+    first,
+    '- 20 confirmed the listed provider at that office',
+    '- 20 said they accept Health First Colorado',
+    `- ${last} said they are taking new Medicaid patients`,
   ].join('\n');
-  const excerpt = '0 of 0 offices the state lists as accepting new patients said they are taking new Medicaid patients.';
-  const dir = folder(t, { '2027-01.mdx': finished('2027-01', { block, excerpt }) });
-  assert.equal(getAllIssues(dir).length, 1);
+}
+const OFFICES = 'offices the state lists as accepting new patients said they are taking new Medicaid patients.';
+
+test('a last line printed as a range loads when the excerpt begins the same way', (t) => {
+  for (const [last, opening] of [['at most 1', 'At most 1 of 38'], ['at least 37', 'At least 37 of 38']]) {
+    const dir = folder(t, { '2027-01.mdx': finished('2027-01', { block: ranged(last), excerpt: `${opening} ${OFFICES}` }) });
+    assert.equal(getAllIssues(dir).length, 1, last);
+  }
+});
+
+test('an exact figure typed into the excerpt of a month printed as a range is refused', (t) => {
+  const block = ranged('at most 1');
+  refused(t, { '2027-01.mdx': finished('2027-01', { block, excerpt: `0 of 38 ${OFFICES}` }) }, /excerpt/, /at most 1 of 38/);
+  refused(t, { '2027-01.mdx': finished('2027-01', { block, excerpt: `1 of 38 ${OFFICES}` }) }, /excerpt/);
+});
+
+test('a month block that shows none or all as a plain count is refused', (t) => {
+  const plain = {
+    'none on the last line': ranged('0'),
+    'all on the last line': ranged('38'),
+    'all on the first line': ranged('at most 1', '- 38 answered within two calls'),
+    'none in one kind of care': `${BLOCK}\n\n## By specialty, three months pooled\n\n- Endocrinology: 0 of 28 said they are taking new Medicaid patients`,
+    'all in one kind of care': `${BLOCK}\n\n## By specialty, three months pooled\n\n- Pediatrics: 30 of 30 said they are taking new Medicaid patients`,
+  };
+  for (const [name, block] of Object.entries(plain)) {
+    const opening = /^- (at most 1|\d+) said they are taking/m.exec(block)[1];
+    const excerpt = `${opening.charAt(0).toUpperCase()}${opening.slice(1)} of 38 ${OFFICES}`;
+    const dir = folder(t, { '2027-01.mdx': finished('2027-01', { block, excerpt }) });
+    assert.throws(() => getAllIssues(dir), /none or all/, name);
+  }
 });
 
 test('an unquoted date loads as the same day', (t) => {

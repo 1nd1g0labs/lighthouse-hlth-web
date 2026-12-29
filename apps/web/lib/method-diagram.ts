@@ -225,6 +225,10 @@ export const LIMITS: Fact[] = [
     text: 'Four kinds of care in ten ZIP codes. Not a statewide average.',
     source: 'It covers four kinds of care in ten ZIP codes. It is not a statewide average',
   },
+  {
+    text: 'How any one office answered. A figure that would show it is held back.',
+    source: 'we hold back any figure that would show how a single office answered.',
+  },
 ];
 
 /** The few words of the figure that are labels, not statements about the method. */

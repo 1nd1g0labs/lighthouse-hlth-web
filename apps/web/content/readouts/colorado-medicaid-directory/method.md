@@ -84,6 +84,12 @@ From the third month on we also report each kind of care on its own, and one fig
 
 Counts and percentages only. We never publish the name of an office, a clinic or a clinician. The call sheets are not shared.
 
+The draw can be repeated from this page, so a reader could find which offices were called. We publish no office's answers, and we hold back any figure that would show how a single office answered. In practice:
+
+- **None or all.** When a count is zero, or is every listing in its group, we print "at most 1" or "at least" one fewer than the group, with no percentage.
+- **Small groups.** A figure that rests on fewer than 10 listings is not published.
+- **Nothing to subtract.** If one kind of care is held back, all four are, because the missing one could be worked out from the other three. If one of the three pooled months was printed as "at most" or "at least", the pooled figures are held back too.
+
 ## Limits
 
 - It is about 40 listings a month, not the whole directory.

@@ -81,6 +81,22 @@ function emptySection(content: string): string | undefined {
   return undefined;
 }
 
+// The first line of the month block that prints none or all of its group as a
+// plain count, if any. The draw can be repeated, so such a line would show how
+// each office called had answered. The tally prints "at most 1" or "at least".
+function plainNoneOrAll(content: string, drawn: number): string | undefined {
+  const block = content.split(/^## (?!By specialty)/m)[0];
+  for (const line of block.split('\n')) {
+    const pooled = /(\d+) of (\d+) said they are taking new Medicaid patients/.exec(line);
+    const monthly = /^- (\d+) /.exec(line);
+    if (!pooled && !monthly) continue;
+    const part = Number((pooled ?? monthly)![1]);
+    const whole = pooled ? Number(pooled[2]) : drawn;
+    if (part === 0 || part === whole) return line.trim();
+  }
+  return undefined;
+}
+
 // An issue is refused, and the build stops, unless its parts agree with each
 // other: the month in the file name, the title, the publication date, the
 // month block pasted from readout.md, and the figures in the excerpt.
@@ -116,8 +132,11 @@ function readIssue(dir: string, month: string): ReadoutIssue {
   }
 
   const drawn = /^Of (\d+) listings /.exec(content.trimStart())?.[1];
+  // The last line is a count, or a range when the count is none or all.
   const confirmed =
-    /^- (\d+) said they are taking new Medicaid patients/m.exec(content)?.[1];
+    /^- (\d+|at most 1|at least \d+) said they are taking new Medicaid patients/m.exec(
+      content
+    )?.[1];
   if (!drawn || !confirmed) {
     refuse(
       filename,
@@ -125,8 +144,18 @@ function readIssue(dir: string, month: string): ReadoutIssue {
     );
   }
 
+  const plain = plainNoneOrAll(content, Number(drawn));
+  if (plain) {
+    refuse(
+      filename,
+      `"${plain}" shows none or all as a plain count. The method prints those as "at most 1" or "at least". Run the tally again and paste its month block.`
+    );
+  }
+
+  // The excerpt opens a sentence, so its first letter may be a capital.
   const excerpt = String(data.excerpt ?? '');
-  if (!excerpt.startsWith(`${confirmed} of ${drawn} `)) {
+  const opening = excerpt.charAt(0).toLowerCase() + excerpt.slice(1);
+  if (!opening.startsWith(`${confirmed} of ${drawn} `)) {
     refuse(
       filename,
       `the excerpt must begin "${confirmed} of ${drawn}", the figures in the month block. It is "${excerpt}".`
