@@ -115,6 +115,26 @@ test('the menu carries the readout and CliniCarbon side by side', () => {
   assert.match(nav, /href: '\/carbon'/);
 });
 
+test('the menu names the readout by its subject, the Medicaid directory', () => {
+  const m = read('components/nav.tsx').match(/href: '\/colorado-medicaid-directory', label: '([^']+)'/);
+  assert.ok(m, 'the menu has no entry for the readout');
+  assert.match(m[1], /Medicaid Directory/);
+  assert.notEqual(m[1], 'Medicaid Readout');
+});
+
+test('the hero names its three questions in the terms the sector uses, in the same order', () => {
+  const home = read('app/page.tsx');
+  const axes = [...home.matchAll(/term: '([^']+)',\s*plain: '([^']+)'/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(axes, [
+    ['Access', 'Care that is easier to get.'],
+    ['Administrative burden', 'Care that is easier to give.'],
+    ['Total cost of care', 'Care that costs less to get and to give.'],
+  ]);
+  // The paragraph above them still asks three questions, so three terms and no more.
+  assert.match(home, /three questions/);
+  assert.match(home, /AXES\.map/);
+});
+
 test('the home page has one headline and sells nothing itself', () => {
   const home = read('app/page.tsx');
   assert.equal((home.match(/<h1/g) || []).length, 1);

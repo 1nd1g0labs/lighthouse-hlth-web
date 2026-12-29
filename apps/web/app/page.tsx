@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   description: 'A technical reference for healthcare organizations in the United States. Tools and data you can check, built to make care easier to get, easier to give and less costly.',
 };
 
+// The hero's three questions, under the names the sector gives them.
+const AXES = [
+  { term: 'Access', plain: 'Care that is easier to get.' },
+  { term: 'Administrative burden', plain: 'Care that is easier to give.' },
+  { term: 'Total cost of care', plain: 'Care that costs less to get and to give.' },
+];
+
 export default function Home() {
   // Until the first readout is out, its card says when the first one is due.
   const notes: Record<string, string> =
@@ -53,6 +60,23 @@ export default function Home() {
               >
                 Bringing the cost down is the part that benefits everyone. When care costs less to get and to give, private insurance can be a supplement, not the lifeline.
               </p>
+            </FadeIn>
+            <FadeIn delay={0.4}>
+              <dl className="mt-10 grid max-w-2xl gap-x-8 gap-y-5 sm:grid-cols-3">
+                {AXES.map((axis) => (
+                  <div key={axis.term} className="border-t pt-3" style={{ borderColor: '#D7CFBD' }}>
+                    <dt
+                      className="font-display text-lg font-medium leading-tight"
+                      style={{ color: '#1F3A2E' }}
+                    >
+                      {axis.term}
+                    </dt>
+                    <dd className="mt-1.5 text-sm leading-snug" style={{ color: '#2A2E2A' }}>
+                      {axis.plain}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </FadeIn>
           </div>
         </div>
