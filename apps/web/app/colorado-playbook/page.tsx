@@ -12,19 +12,19 @@ const pressures = [
   {
     title: 'Regulatory Mandate',
     color: 'border-t-critical',
-    textColor: 'text-critical',
+    textColor: 'text-critical-600',
     description: 'HB21-1266 GHG reporting requirements. State-level climate accountability for large emitters including health systems.',
   },
   {
     title: 'Wildfire & Climate Risk',
-    color: 'border-t-amber',
-    textColor: 'text-amber',
+    color: 'border-t-aspen',
+    textColor: 'text-aspen-800',
     description: 'Increasing operational disruption. HVAC, air quality, and facility resilience under growing pressure from wildfire seasons.',
   },
   {
     title: 'Incentive Landscape',
-    color: 'border-t-sustainability',
-    textColor: 'text-sustainability',
+    color: 'border-t-moss',
+    textColor: 'text-moss',
     description: 'Federal IRA credits and Colorado state rebates create significant capital project incentive stacking opportunities.',
   },
 ];
@@ -70,7 +70,7 @@ export default function ColoradoPlaybook() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-navy to-primary px-6 py-20 text-center text-white md:py-28">
+      <section className="bg-forest px-6 py-20 text-center text-white md:py-28">
         <div className="mx-auto max-w-3xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-white/60">Colorado Healthcare</p>
           <h1 className="text-h3 font-bold md:text-h2">Sustainability Intelligence for Colorado Health Systems</h1>
@@ -91,7 +91,7 @@ export default function ColoradoPlaybook() {
           {pressures.map((item) => (
             <div key={item.title} className={`rounded-lg border-t-2 ${item.color} bg-white p-6 text-center shadow-sm`}>
               <p className={`text-sm font-semibold ${item.textColor}`}>{item.title}</p>
-              <p className="mt-2 text-sm text-text-muted">{item.description}</p>
+              <p className="mt-2 text-sm text-neutral-600">{item.description}</p>
             </div>
           ))}
         </div>
@@ -105,7 +105,7 @@ export default function ColoradoPlaybook() {
             <div key={product.tag} className="rounded-xl border border-border-subtle p-6 text-center">
               <product.icon className="mx-auto mb-3 text-primary" size={28} />
               <p className="text-xs font-bold uppercase tracking-widest text-primary">{product.tag}</p>
-              <p className="mt-3 text-sm text-text-muted">{product.description}</p>
+              <p className="mt-3 text-sm text-neutral-600">{product.description}</p>
             </div>
           ))}
         </div>
@@ -118,14 +118,14 @@ export default function ColoradoPlaybook() {
           {faqs.map((faq) => (
             <div key={faq.q} className="py-5">
               <h3 className="text-sm font-semibold text-neutral-900">{faq.q}</h3>
-              <p className="mt-2 text-sm text-text-muted">{faq.a}</p>
+              <p className="mt-2 text-sm text-neutral-600">{faq.a}</p>
             </div>
           ))}
         </div>
       </Section>
 
       {/* Final CTA */}
-      <section className="bg-gradient-to-br from-navy to-primary px-6 py-16 text-center text-white">
+      <section className="bg-forest px-6 py-16 text-center text-white">
         <div className="mx-auto max-w-2xl">
           <h2 className="text-h4 font-bold">Ready to lead Colorado&apos;s healthcare sustainability transformation?</h2>
           <Link href="/contact" className="mt-8 inline-block rounded-md bg-white px-8 py-3 text-sm font-bold text-primary transition-colors hover:bg-neutral-100">Schedule Discovery Call</Link>
