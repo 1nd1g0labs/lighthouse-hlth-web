@@ -92,4 +92,4 @@ Counts and percentages only. We never publish the name of an office, a clinic or
 - It covers four kinds of care in ten ZIP codes. It is not a statewide average, and it says nothing about other kinds of care such as behavioral health or dental.
 - Every listing is drawn with "Accepting New Patients" checked. The readout tests that claim. It does not measure listings without it.
 
-Questions and corrections are welcome at https://lighthousehlth.com/contact.
+Questions and corrections are welcome at nick@lighthousehlth.com.

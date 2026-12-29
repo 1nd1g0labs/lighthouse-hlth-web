@@ -68,6 +68,15 @@ export default function ReadoutPage() {
               </p>
             )}
             <Markdown nested>{latest.content}</Markdown>
+            {/* This page changes every month. A figure quoted from it needs an address that does not. */}
+            <p className="mt-8 text-body text-slate">
+              <Link
+                href={`/colorado-medicaid-directory/${latest.month}`}
+                className="text-forest underline decoration-aspen decoration-2 underline-offset-4 hover:decoration-forest"
+              >
+                Permanent link to the {monthLabel(latest.month)} readout
+              </Link>
+            </p>
           </section>
         ) : (
           <p className="mb-14 text-body-lg text-slate">{FIRST_READOUT}</p>
