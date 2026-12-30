@@ -46,3 +46,8 @@ out/
 # Superpowers brainstorm sessions
 .superpowers/
 .vercel
+
+# Working notes and scratch files stay out of the repository
+docs/superpowers/
+docs/copy/
+tmp/
