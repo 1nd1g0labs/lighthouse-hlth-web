@@ -14,7 +14,7 @@ import {
   Cell,
   Legend,
 } from 'recharts';
-import { colors } from '@1nd1g0labs/lighthouse-hlth-ui';
+import { colors } from '@ui/tokens/colors';
 
 const C = {
   ink: colors.slate,
