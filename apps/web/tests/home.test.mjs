@@ -22,11 +22,22 @@ function resolves(href) {
 const internalLinks = (source) =>
   [...source.matchAll(/href[=:]\s*["'{]+(\/[^"'}]*)/g)].map((m) => m[1]);
 
-test('the home page lists three resources, the readout first and CliniCarbon beside it', () => {
+test('the home page lists four resources, the readout first and CliniCarbon beside it', () => {
   assert.deepEqual(
     resources.map((r) => r.slug),
-    ['colorado-medicaid-directory', 'clinicarbon', 'vital-signs'],
+    ['colorado-medicaid-directory', 'clinicarbon', 'front-range-health-map', 'vital-signs'],
   );
+});
+
+test('the menu and the sitemap carry the map', () => {
+  assert.match(read('components/nav.tsx'), /href: '\/front-range-health-map'/);
+  assert.match(read('app/sitemap.ts'), /\/front-range-health-map`/);
+});
+
+test('four resource cards sit two by two, so none is left alone on a row', () => {
+  const home = read('app/page.tsx');
+  assert.match(home, /grid auto-rows-fr gap-6 md:grid-cols-2"/);
+  assert.equal(home.includes('lg:grid-cols-3">\n            {resources.map'), false);
 });
 
 /** Every .tsx file that makes up a card's target page, as [name, source] pairs. */

@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/colorado-playbook`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/carbon`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/colorado-medicaid-directory`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/front-range-health-map`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     ...blogPosts,
     ...readoutIssues,
   ];

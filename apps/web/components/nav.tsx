@@ -9,6 +9,7 @@ import { LighthouseBeam } from '@/components/icons';
 const navLinks = [
   { href: '/colorado-medicaid-directory', label: 'Medicaid Directory Check' },
   { href: '/carbon', label: 'CliniCarbon' },
+  { href: '/front-range-health-map', label: 'Health Map' },
   { href: '/audit', label: 'Vital Signs' },
   { href: '/blog', label: 'Blog' },
 ];

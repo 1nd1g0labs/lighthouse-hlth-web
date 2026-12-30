@@ -32,6 +32,15 @@ export const resources: Resource[] = [
     linkLabel: 'See the workbook',
   },
   {
+    slug: 'front-range-health-map',
+    title: 'Front Range Health Map',
+    kind: 'Map · Free',
+    blurb:
+      "Health organizations along Colorado's Front Range on a relief map you can turn and zoom, each with a link, an address and coordinates to copy.",
+    href: '/front-range-health-map',
+    linkLabel: 'Open the map',
+  },
+  {
     slug: 'vital-signs',
     title: 'Vital Signs',
     kind: 'Hospital climate audit · Free',
