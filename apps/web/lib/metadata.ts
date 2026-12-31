@@ -3,7 +3,7 @@ export function getOrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Lighthouse HLTH',
-    url: 'https://lighthousehlth.com',
+    url: 'https://www.lighthousehlth.com',
     description: 'Healthcare carbon intelligence — from emission factors to funded capital projects. Founded by Nicolas Vinson, previously shadow.eco (100+ hospitals, EU & Canada).',
     address: {
       '@type': 'PostalAddress',

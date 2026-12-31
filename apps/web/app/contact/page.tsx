@@ -4,6 +4,7 @@ import { ContactForm } from '@/components/contact-form';
 export const metadata: Metadata = {
   title: 'Talk to Us',
   description: 'Schedule a 30-minute discovery call to map your sustainability starting point.',
+  alternates: { canonical: 'https://www.lighthousehlth.com/contact' },
 };
 
 function TopoBackground() {

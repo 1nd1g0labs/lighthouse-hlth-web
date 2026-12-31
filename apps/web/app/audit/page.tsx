@@ -11,6 +11,7 @@ export const metadata: Metadata = {
       'Score your facility across five dimensions and get a prioritized, Colorado-specific decarbonization roadmap.',
     type: 'website',
   },
+  alternates: { canonical: 'https://www.lighthousehlth.com/audit' },
 };
 
 export default function AuditPage() {

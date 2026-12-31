@@ -6,6 +6,7 @@ import { CarbonIcon, FootprintIcon, CapitalIcon } from '@/components/icons';
 export const metadata: Metadata = {
   title: 'Colorado Playbook',
   description: 'Sustainability intelligence for Colorado health systems — regulatory compliance, wildfire resilience, and incentive stacking.',
+  alternates: { canonical: 'https://www.lighthousehlth.com/colorado-playbook' },
 };
 
 const pressures = [

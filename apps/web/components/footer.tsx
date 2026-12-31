@@ -35,6 +35,15 @@ export function Footer() {
           </div>
           <div className="text-xs text-white/60 sm:text-right">
             <p>&copy; {new Date().getFullYear()} Indigo Labs LLC</p>
+            <p className="mt-2">
+              Published by{' '}
+              <a
+                href="https://onehealthcto.com"
+                className="underline decoration-white/30 underline-offset-2 transition-colors hover:text-white"
+              >
+                OneHealthCTO
+              </a>
+            </p>
           </div>
         </div>
         <div className="mt-8 border-t border-white/10 pt-6 text-center text-[10px] text-white/40">

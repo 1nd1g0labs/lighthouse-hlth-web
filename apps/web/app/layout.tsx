@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   description:
     '1,413 audit-ready healthcare emission factors from 11 EPA datasets. Built by the team behind 100+ hospital deployments in EU and Canada. CliniCarbon is live — full platform coming.',
-  metadataBase: new URL('https://lighthousehlth.com'),
+  metadataBase: new URL('https://www.lighthousehlth.com'),
   openGraph: {
     type: 'website',
     locale: 'en_US',

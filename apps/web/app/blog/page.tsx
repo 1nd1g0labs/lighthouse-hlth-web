@@ -6,6 +6,7 @@ import { Section } from '@/components/section';
 export const metadata: Metadata = {
   title: 'Editorial',
   description: 'Research, analysis, and perspectives on healthcare carbon accounting and sustainability.',
+  alternates: { canonical: 'https://www.lighthousehlth.com/blog' },
 };
 
 export default function BlogIndex() {

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     description: '1,413 audit-ready emission factors. 11 EPA datasets. Full provenance. Built for healthcare carbon accounting.',
     type: 'website',
   },
+  alternates: { canonical: 'https://www.lighthousehlth.com/carbon' },
 };
 
 const coreSources = [
