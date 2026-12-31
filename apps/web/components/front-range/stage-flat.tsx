@@ -57,6 +57,7 @@ export default function StageFlat({ heights, meta, lines, handle, onView }: Stag
       ctx.stroke();
     };
 
+    let immersive = false;
     const draw = () => {
       const zoomed = kmPerPx < fit * 0.999;
       if (!zoomed) {
@@ -65,8 +66,8 @@ export default function StageFlat({ heights, meta, lines, handle, onView }: Stag
       }
       centerX = Math.min(Math.max(centerX, -widthKm / 2), widthKm / 2);
       centerZ = Math.min(Math.max(centerZ, -depthKm / 2), depthKm / 2);
-      // At full view there is nothing to drag, so a finger on the map scrolls the page.
-      canvas.style.touchAction = zoomed ? 'none' : 'auto';
+      // At full view there is nothing to drag, so a finger on the map scrolls the page, unless the map fills the screen.
+      canvas.style.touchAction = zoomed || immersive ? 'none' : 'auto';
       canvas.style.cursor = zoomed ? 'grab' : 'default';
 
       const ratio = window.devicePixelRatio || 1;
@@ -131,6 +132,10 @@ export default function StageFlat({ heights, meta, lines, handle, onView }: Stag
           centerZ = middle.z;
           kmPerPx = Math.min(fit, Math.max(area.heightKm / height, area.widthKm / width));
         }
+        draw();
+      },
+      setImmersive(on) {
+        immersive = on;
         draw();
       },
     };

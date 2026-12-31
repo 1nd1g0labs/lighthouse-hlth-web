@@ -20,6 +20,8 @@ export interface StageHandle {
   tiltBy(radians: number): void;
   /** Frames an area, or the whole map when given null. */
   show(area: GeoWindow | null): void;
+  /** On while the map fills the screen: every drag, pinch and wheel turn then belongs to the map, none to the page. */
+  setImmersive(on: boolean): void;
 }
 
 export interface MapLines {

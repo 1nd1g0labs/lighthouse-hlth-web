@@ -271,3 +271,33 @@ test('the map page links to no map provider and loads nothing from another host'
     assert.equal(/<script[^>]+src=|https?:\/\/[^'"\s]*\.(js|css)\b/i.test(source), false, file);
   }
 });
+
+test('the map can fill the screen and be left again by button or Escape', () => {
+  const explorer = read('components/front-range/map-explorer.tsx');
+  assert.match(explorer, /aria-pressed=\{full\}/);
+  assert.match(explorer, /Exit full screen/);
+  assert.match(explorer, /'Full screen'/);
+  assert.match(explorer, /event\.key === 'Escape'/);
+  // The browser's own full screen call is not offered for page elements on iPhone, so it is not used.
+  assert.doesNotMatch(explorer, /requestFullscreen/);
+});
+
+test('in full screen the page behind neither scrolls nor takes the keyboard, and is restored after', () => {
+  const explorer = read('components/front-range/map-explorer.tsx');
+  assert.match(explorer, /style\.overflow = 'hidden'/);
+  assert.match(explorer, /style\.overflow = before/);
+  assert.match(explorer, /\.inert = true/);
+  assert.match(explorer, /\.inert = false/);
+});
+
+test('both map views take gestures directly while the map fills the screen', () => {
+  assert.match(read('components/front-range/stage.ts'), /setImmersive\(on: boolean\): void/);
+  const relief = read('components/front-range/stage-3d.tsx');
+  const flat = read('components/front-range/stage-flat.tsx');
+  assert.match(relief, /setImmersive\(on\)/);
+  assert.match(flat, /setImmersive\(on\)/);
+  // Embedded, an up or down drag scrolls the page. Filling the screen, every drag belongs to the map.
+  assert.match(relief, /touchAction = on \? 'none' : 'pan-y'/);
+  assert.match(relief, /enableZoom = immersive/);
+  assert.match(flat, /zoomed \|\| immersive \? 'none' : 'auto'/);
+});

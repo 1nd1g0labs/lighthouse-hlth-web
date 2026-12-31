@@ -195,6 +195,7 @@ export default function Stage3D({ heights, meta, lines, reducedMotion, handle, o
     controls.enableZoom = false;
     // A finger moving up or down scrolls the page. Sideways turns the model, two fingers zoom.
     canvas.style.touchAction = 'pan-y';
+    let immersive = false;
 
     let width = 1;
     let height = 1;
@@ -372,6 +373,11 @@ export default function Stage3D({ heights, meta, lines, reducedMotion, handle, o
           700,
         );
       },
+      setImmersive(on) {
+        immersive = on;
+        controls.enableZoom = immersive;
+        canvas.style.touchAction = on ? 'none' : 'pan-y';
+      },
     };
 
     const onStart = () => {
@@ -387,7 +393,7 @@ export default function Stage3D({ heights, meta, lines, reducedMotion, handle, o
       controls.enableZoom = true;
     };
     const disarm = () => {
-      controls.enableZoom = false;
+      controls.enableZoom = immersive;
     };
     const onLost = (event: Event) => {
       event.preventDefault();

@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, Minus, Plus, RotateCcw, RotateCw } from 'lucide-react';
+import { ChevronDown, ChevronUp, Maximize2, Minimize2, Minus, Plus, RotateCcw, RotateCw } from 'lucide-react';
 import {
   GROUPS,
   cityWindow,
@@ -71,6 +71,7 @@ export function MapExplorer({ data, meta, lines }: { data: MapData; meta: Terrai
   const [frame, setFrame] = useState<{ city: string | null; n: number }>({ city: null, n: 0 });
   const [groupIds, setGroupIds] = useState<string[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [full, setFull] = useState(false);
 
   const matches = useCallback(
     (org: MapOrg) => groupIds.length === 0 || groupIds.includes(groupOf(org).id),
@@ -95,6 +96,7 @@ export function MapExplorer({ data, meta, lines }: { data: MapData; meta: Terrai
   const readyNow = useRef(false);
   const live = useRef(livePlaces);
   live.current = livePlaces;
+  const shell = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const compass = useRef<HTMLDivElement>(null);
@@ -202,7 +204,36 @@ export function MapExplorer({ data, meta, lines }: { data: MapData; meta: Terrai
     [layout],
   );
 
-  useLayoutEffect(layout, [layout, detail, groupIds, selectedId, mode]);
+  useLayoutEffect(layout, [layout, detail, groupIds, selectedId, mode, full]);
+
+  useEffect(() => {
+    handle.current?.setImmersive(full);
+  }, [full, ready, mode]);
+
+  // While the map fills the screen, the page behind neither scrolls nor takes the keyboard. Escape leaves.
+  useEffect(() => {
+    if (!full) return;
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    root.style.overflow = 'hidden';
+    const others: HTMLElement[] = [];
+    for (let node: HTMLElement | null = shell.current; node && node !== document.body; node = node.parentElement) {
+      for (const sibling of Array.from(node.parentElement?.children ?? [])) {
+        if (sibling === node || !(sibling instanceof HTMLElement) || sibling.inert) continue;
+        sibling.inert = true;
+        others.push(sibling);
+      }
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFull(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      root.style.overflow = before;
+      for (const element of others) element.inert = false;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [full]);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,12 +275,14 @@ export function MapExplorer({ data, meta, lines }: { data: MapData; meta: Terrai
   useEffect(() => {
     const where = scrollTo.current;
     scrollTo.current = null;
+    // Filling the screen, the map and the card are both in view already.
+    if (full) return;
     const behavior = reduced ? 'auto' : 'smooth';
     if (where === 'stage') stage.current?.scrollIntoView({ block: 'nearest', behavior });
     if (where === 'card' && window.matchMedia('(max-width: 1023px)').matches) {
       card.current?.scrollIntoView({ block: 'nearest', behavior });
     }
-  }, [selectedId, frame, reduced]);
+  }, [selectedId, frame, reduced, full]);
 
   const switchMode = (next: Mode) => {
     if (next === mode) return;
@@ -297,272 +330,304 @@ export function MapExplorer({ data, meta, lines }: { data: MapData; meta: Terrai
 
   return (
     <div>
-      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <div role="group" aria-label="Map view" className="inline-flex overflow-hidden rounded border border-forest">
-          {(['3d', 'flat'] as const).map((m) => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={mode === m}
-              disabled={m === '3d' && !can3d}
-              onClick={() => switchMode(m)}
-              className={`px-3 py-1.5 text-body-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${focusRing} ${
-                mode === m ? 'bg-forest text-paper' : 'bg-white text-forest'
-              }`}
-            >
-              {m === '3d' ? '3D relief' : 'Flat map'}
+      <div
+        ref={shell}
+        role={full ? 'dialog' : undefined}
+        aria-modal={full || undefined}
+        aria-label={full ? 'Front Range Health Map, full screen' : undefined}
+        className={
+          full
+            ? 'fixed inset-0 z-[60] flex touch-none flex-col bg-canvas px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4'
+            : undefined
+        }
+      >
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div role="group" aria-label="Map view" className="inline-flex overflow-hidden rounded border border-forest">
+            {(['3d', 'flat'] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                disabled={m === '3d' && !can3d}
+                onClick={() => switchMode(m)}
+                className={`px-3 py-1.5 text-body-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${focusRing} ${
+                  mode === m ? 'bg-forest text-paper' : 'bg-white text-forest'
+                }`}
+              >
+                {m === '3d' ? '3D relief' : 'Flat map'}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label="Move the map" className="order-last inline-flex gap-1 sm:order-none">
+            <button type="button" aria-label="Zoom in" className={tool} onClick={() => handle.current?.zoomBy(1.7)}>
+              <Plus size={16} aria-hidden="true" />
             </button>
-          ))}
-        </div>
-        <div role="group" aria-label="Move the map" className="inline-flex gap-1">
-          <button type="button" aria-label="Zoom in" className={tool} onClick={() => handle.current?.zoomBy(1.7)}>
-            <Plus size={16} aria-hidden="true" />
-          </button>
-          <button type="button" aria-label="Zoom out" className={tool} onClick={() => handle.current?.zoomBy(1 / 1.7)}>
-            <Minus size={16} aria-hidden="true" />
-          </button>
-          {mode === '3d' && (
-            <>
-              <button type="button" aria-label="Turn left" className={tool} onClick={() => handle.current?.turnBy(-Math.PI / 8)}>
-                <RotateCcw size={16} aria-hidden="true" />
-              </button>
-              <button type="button" aria-label="Turn right" className={tool} onClick={() => handle.current?.turnBy(Math.PI / 8)}>
-                <RotateCw size={16} aria-hidden="true" />
-              </button>
-              <button type="button" aria-label="Look from higher up" className={tool} onClick={() => handle.current?.tiltBy(-0.16)}>
-                <ChevronUp size={16} aria-hidden="true" />
-              </button>
-              <button type="button" aria-label="Look from lower down" className={tool} onClick={() => handle.current?.tiltBy(0.16)}>
-                <ChevronDown size={16} aria-hidden="true" />
-              </button>
-            </>
-          )}
-        </div>
-        <button
-          type="button"
-          onClick={() => chooseCity(null)}
-          className={`text-body-sm font-medium text-forest underline underline-offset-4 hover:decoration-aspen ${focusRing}`}
-        >
-          Whole Front Range
-        </button>
-      </div>
-      <p role="status" className={problem ? 'mb-3 text-body-sm text-slate' : 'sr-only'}>
-        {problem}
-      </p>
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
-        <div
-          ref={stage}
-          role="group"
-          aria-label="Map of the Front Range. The same organizations are listed as text below the map."
-          className="relative h-[68vh] min-h-[440px] overflow-hidden rounded-lg border border-line bg-paper lg:h-[min(80vh,820px)]"
-        >
-          {stageProps && mode === '3d' && <Stage3D {...stageProps} onFail={fall3d} />}
-          {stageProps && mode === 'flat' && <StageFlat {...stageProps} />}
-          {!stageProps && !problem && (
-            <p className="absolute inset-0 grid place-items-center text-body-sm text-stone">Loading the terrain</p>
-          )}
-          <noscript>
-            <p className="absolute inset-0 grid place-items-center px-6 text-center text-body text-slate">
-              The map needs JavaScript. Every organization on it is listed below.
-            </p>
-          </noscript>
-
-          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
-            {cities.map((c) => (
-              <g
-                key={c.name}
-                ref={setCityStem(c.name)}
-                className="invisible"
-                style={{ display: !detail && (cityCounts.get(c.name) ?? 0) > 0 ? undefined : 'none' }}
-              >
-                <line stroke="#1F3A2E" strokeWidth="1.5" />
-                <circle r="3" fill="#1F3A2E" />
-              </g>
-            ))}
-            {places.map((place) => (
-              <g
-                key={place.id}
-                ref={setStemElement(place.id)}
-                className="invisible"
-                style={{ display: detail && liveIds.has(place.id) ? undefined : 'none' }}
-              >
-                <line stroke="#1F3A2E" strokeWidth="1.5" />
-                <circle r="2.5" fill="#1F3A2E" />
-              </g>
-            ))}
-          </svg>
-
-          <div className="pointer-events-none absolute inset-0">
-            {cities.map((c) => {
-              const count = cityCounts.get(c.name) ?? 0;
-              const size = Math.round(24 + 5 * Math.sqrt(count));
-              return (
-                <div
-                  key={c.name}
-                  ref={setCityElement(c.name)}
-                  hidden={detail || count === 0}
-                  className="invisible absolute left-0 top-0"
-                >
-                  <button
-                    type="button"
-                    onClick={() => chooseCity(c.name)}
-                    aria-label={`${c.name}: ${count} ${count === 1 ? 'organization' : 'organizations'}. Zoom in.`}
-                    className={`pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full bg-paper pr-3 font-display text-body-sm font-medium text-forest shadow-md ring-1 ring-forest/20 hover:ring-2 hover:ring-forest ${focusRing}`}
-                  >
-                    <span
-                      className="grid place-items-center rounded-full bg-forest font-mono text-body-sm text-paper"
-                      style={{ width: size, height: size }}
-                    >
-                      {count}
-                    </span>
-                    {c.name}
-                  </button>
-                </div>
-              );
-            })}
-            {cities.map((c) => (
-              <div
-                key={`name-${c.name}`}
-                ref={setCityLabel(c.name)}
-                hidden={!detail}
-                aria-hidden="true"
-                className="invisible absolute left-0 top-0"
-              >
-                <span className="absolute -translate-x-1/2 whitespace-nowrap rounded bg-paper/85 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-forest">
-                  {c.name}
-                </span>
-              </div>
-            ))}
-            {places.map((place) => {
-              const group = placeGroup(place);
-              const isSelected = place.id === selectedId;
-              const count = place.orgs.length;
-              const name = count === 1 ? place.orgs[0].name : `${place.orgs[0].name} and ${count - 1} more at this place`;
-              return (
-                <div
-                  key={place.id}
-                  ref={setPlaceElement(place.id)}
-                  hidden={!detail || !liveIds.has(place.id)}
-                  className={`invisible absolute left-0 top-0 ${isSelected ? 'z-20' : 'z-10 focus-within:z-30 hover:z-30'}`}
-                >
-                  <button
-                    type="button"
-                    title={name}
-                    aria-label={`${name}, ${place.city}`}
-                    aria-pressed={isSelected}
-                    onClick={() => selectPlace(place.id)}
-                    className={`pointer-events-auto absolute grid place-items-center rounded-full border-2 shadow-md ${focusRing} ${
-                      isSelected ? 'border-paper bg-forest' : 'border-forest bg-white hover:bg-bone'
-                    }`}
-                    style={{
-                      width: CHIP_PX,
-                      height: CHIP_PX,
-                      marginLeft: -CHIP_PX / 2,
-                      marginTop: -CHIP_PX / 2,
-                      color: isSelected ? '#F7F3E8' : (group?.color ?? MIXED_COLOR),
-                    }}
-                  >
-                    <Glyph shape={group ? group.shape : 'stack'} />
-                    {count > 1 && (
-                      <span className="absolute -right-2 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full border border-paper bg-forest px-1 font-mono text-[10px] leading-none text-paper">
-                        {count}
-                      </span>
-                    )}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border border-line bg-paper/90"
-          >
-            <div ref={compass} className="flex flex-col items-center gap-0.5 text-forest">
-              <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
-                <path d="M5 0l5 12-5-3-5 3z" />
-              </svg>
-              <span className="font-mono text-[10px] leading-none">N</span>
-            </div>
-          </div>
-          <ul className="pointer-events-none absolute bottom-3 left-3 space-y-1 rounded border border-line bg-paper/90 px-3 py-2 text-[12px] leading-tight text-slate">
-            <li className="flex items-center gap-2">
-              <span className="inline-block h-[3px] w-6" style={{ background: LINE_COLORS.i25 }} />
-              Interstate 25
-            </li>
-            <li className="flex items-center gap-2">
-              <span className="inline-block w-6 border-t-2 border-dashed" style={{ borderColor: LINE_COLORS.mountainFront }} />
-              Where the mountains begin
-            </li>
-          </ul>
-        </div>
-
-        {mode === '3d' && (
-          <p className="-mt-3 text-body-sm text-stone lg:order-last lg:col-span-2">
-            Drag to turn the model. Press it first, then scroll or pinch to zoom, or use the buttons above.
-          </p>
-        )}
-
-        <aside aria-label="Selected place and filters" className="space-y-6 lg:max-h-[min(80vh,820px)] lg:overflow-y-auto lg:pr-1">
-          <div ref={card} className="rounded-lg border border-line bg-paper p-5">
-            {selected ? (
-              <PlaceCard place={selected} data={data} onSelectOrg={showOrg} onClose={() => setSelectedId(null)} />
-            ) : (
-              <p className="text-body text-slate">
-                Select a city to zoom in, then a marker to see who is there. Each one comes with an address and
-                coordinates you can copy.
-              </p>
+            <button type="button" aria-label="Zoom out" className={tool} onClick={() => handle.current?.zoomBy(1 / 1.7)}>
+              <Minus size={16} aria-hidden="true" />
+            </button>
+            {mode === '3d' && (
+              <>
+                <button type="button" aria-label="Turn left" className={tool} onClick={() => handle.current?.turnBy(-Math.PI / 8)}>
+                  <RotateCcw size={16} aria-hidden="true" />
+                </button>
+                <button type="button" aria-label="Turn right" className={tool} onClick={() => handle.current?.turnBy(Math.PI / 8)}>
+                  <RotateCw size={16} aria-hidden="true" />
+                </button>
+                <button type="button" aria-label="Look from higher up" className={tool} onClick={() => handle.current?.tiltBy(-0.16)}>
+                  <ChevronUp size={16} aria-hidden="true" />
+                </button>
+                <button type="button" aria-label="Look from lower down" className={tool} onClick={() => handle.current?.tiltBy(0.16)}>
+                  <ChevronDown size={16} aria-hidden="true" />
+                </button>
+              </>
             )}
           </div>
+          <button
+            type="button"
+            onClick={() => chooseCity(null)}
+            className={`text-body-sm font-medium text-forest underline underline-offset-4 hover:decoration-aspen ${focusRing}`}
+          >
+            Whole Front Range
+          </button>
+        </div>
+        <p role="status" className={problem ? 'mb-3 text-body-sm text-slate' : 'sr-only'}>
+          {problem}
+        </p>
 
-          <div>
-            <div className={label}>City</div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" aria-pressed={city === null} onClick={() => chooseCity(null)} className={chip(city === null)}>
-                All
-              </button>
+        <div className={full ? 'relative min-h-0 flex-1' : 'grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]'}>
+          <div
+            ref={stage}
+            role="group"
+            aria-label="Map of the Front Range. The same organizations are listed as text below the map."
+            className={`relative overflow-hidden border border-line bg-paper ${
+              full ? 'h-full rounded-md' : 'h-[68vh] min-h-[440px] rounded-lg lg:h-[min(80vh,820px)]'
+            }`}
+          >
+            <button
+              type="button"
+              aria-pressed={full}
+              onClick={() => setFull((on) => !on)}
+              className={`absolute left-3 top-3 z-30 inline-flex items-center gap-2 rounded border border-line bg-paper/95 px-3 py-2 text-body-sm font-medium text-forest shadow-sm hover:border-forest ${focusRing}`}
+            >
+              {full ? <Minimize2 size={16} aria-hidden="true" /> : <Maximize2 size={16} aria-hidden="true" />}
+              {full ? 'Exit full screen' : 'Full screen'}
+            </button>
+            {stageProps && mode === '3d' && <Stage3D {...stageProps} onFail={fall3d} />}
+            {stageProps && mode === 'flat' && <StageFlat {...stageProps} />}
+            {!stageProps && !problem && (
+              <p className="absolute inset-0 grid place-items-center text-body-sm text-stone">Loading the terrain</p>
+            )}
+            <noscript>
+              <p className="absolute inset-0 grid place-items-center px-6 text-center text-body text-slate">
+                The map needs JavaScript. Every organization on it is listed below.
+              </p>
+            </noscript>
+
+            <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
               {cities.map((c) => (
-                <button
+                <g
                   key={c.name}
-                  type="button"
-                  aria-pressed={city === c.name}
-                  onClick={() => chooseCity(city === c.name ? null : c.name)}
-                  className={chip(city === c.name)}
+                  ref={setCityStem(c.name)}
+                  className="invisible"
+                  style={{ display: !detail && (cityCounts.get(c.name) ?? 0) > 0 ? undefined : 'none' }}
                 >
-                  {c.name}
-                  <span className="font-mono text-[11px] opacity-80">{cityCounts.get(c.name) ?? 0}</span>
-                </button>
+                  <line stroke="#1F3A2E" strokeWidth="1.5" />
+                  <circle r="3" fill="#1F3A2E" />
+                </g>
               ))}
-            </div>
-          </div>
+              {places.map((place) => (
+                <g
+                  key={place.id}
+                  ref={setStemElement(place.id)}
+                  className="invisible"
+                  style={{ display: detail && liveIds.has(place.id) ? undefined : 'none' }}
+                >
+                  <line stroke="#1F3A2E" strokeWidth="1.5" />
+                  <circle r="2.5" fill="#1F3A2E" />
+                </g>
+              ))}
+            </svg>
 
-          <div>
-            <div className={label}>Kind of organization</div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" aria-pressed={groupIds.length === 0} onClick={() => setGroupIds([])} className={chip(groupIds.length === 0)}>
-                All
-              </button>
-              {GROUPS.map((group) => {
-                const on = groupIds.includes(group.id);
+            <div className="pointer-events-none absolute inset-0">
+              {cities.map((c) => {
+                const count = cityCounts.get(c.name) ?? 0;
+                const size = Math.round(24 + 5 * Math.sqrt(count));
                 return (
-                  <button key={group.id} type="button" aria-pressed={on} onClick={() => toggleGroup(group.id)} className={chip(on)}>
-                    <span style={{ color: on ? '#F7F3E8' : group.color }}>
-                      <Glyph shape={group.shape} size={12} />
-                    </span>
-                    {group.label}
-                  </button>
+                  <div
+                    key={c.name}
+                    ref={setCityElement(c.name)}
+                    hidden={detail || count === 0}
+                    className="invisible absolute left-0 top-0"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => chooseCity(c.name)}
+                      aria-label={`${c.name}: ${count} ${count === 1 ? 'organization' : 'organizations'}. Zoom in.`}
+                      className={`pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full bg-paper pr-3 font-display text-body-sm font-medium text-forest shadow-md ring-1 ring-forest/20 hover:ring-2 hover:ring-forest ${focusRing}`}
+                    >
+                      <span
+                        className="grid place-items-center rounded-full bg-forest font-mono text-body-sm text-paper"
+                        style={{ width: size, height: size }}
+                      >
+                        {count}
+                      </span>
+                      {c.name}
+                    </button>
+                  </div>
+                );
+              })}
+              {cities.map((c) => (
+                <div
+                  key={`name-${c.name}`}
+                  ref={setCityLabel(c.name)}
+                  hidden={!detail}
+                  aria-hidden="true"
+                  className="invisible absolute left-0 top-0"
+                >
+                  <span className="absolute -translate-x-1/2 whitespace-nowrap rounded bg-paper/85 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-forest">
+                    {c.name}
+                  </span>
+                </div>
+              ))}
+              {places.map((place) => {
+                const group = placeGroup(place);
+                const isSelected = place.id === selectedId;
+                const count = place.orgs.length;
+                const name = count === 1 ? place.orgs[0].name : `${place.orgs[0].name} and ${count - 1} more at this place`;
+                return (
+                  <div
+                    key={place.id}
+                    ref={setPlaceElement(place.id)}
+                    hidden={!detail || !liveIds.has(place.id)}
+                    className={`invisible absolute left-0 top-0 ${isSelected ? 'z-20' : 'z-10 focus-within:z-30 hover:z-30'}`}
+                  >
+                    <button
+                      type="button"
+                      title={name}
+                      aria-label={`${name}, ${place.city}`}
+                      aria-pressed={isSelected}
+                      onClick={() => selectPlace(place.id)}
+                      className={`pointer-events-auto absolute grid place-items-center rounded-full border-2 shadow-md ${focusRing} ${
+                        isSelected ? 'border-paper bg-forest' : 'border-forest bg-white hover:bg-bone'
+                      }`}
+                      style={{
+                        width: CHIP_PX,
+                        height: CHIP_PX,
+                        marginLeft: -CHIP_PX / 2,
+                        marginTop: -CHIP_PX / 2,
+                        color: isSelected ? '#F7F3E8' : (group?.color ?? MIXED_COLOR),
+                      }}
+                    >
+                      <Glyph shape={group ? group.shape : 'stack'} />
+                      {count > 1 && (
+                        <span className="absolute -right-2 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full border border-paper bg-forest px-1 font-mono text-[10px] leading-none text-paper">
+                          {count}
+                        </span>
+                      )}
+                    </button>
+                  </div>
                 );
               })}
             </div>
-            <p className="mt-3 flex items-center gap-2 text-body-sm text-stone">
-              <span style={{ color: MIXED_COLOR }}>
-                <Glyph shape="stack" size={12} />
-              </span>
-              Several kinds at one address
-            </p>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full border border-line bg-paper/90"
+            >
+              <div ref={compass} className="flex flex-col items-center gap-0.5 text-forest">
+                <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor">
+                  <path d="M5 0l5 12-5-3-5 3z" />
+                </svg>
+                <span className="font-mono text-[10px] leading-none">N</span>
+              </div>
+            </div>
+            <ul className="pointer-events-none absolute bottom-3 left-3 space-y-1 rounded border border-line bg-paper/90 px-3 py-2 text-[12px] leading-tight text-slate">
+              <li className="flex items-center gap-2">
+                <span className="inline-block h-[3px] w-6" style={{ background: LINE_COLORS.i25 }} />
+                Interstate 25
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="inline-block w-6 border-t-2 border-dashed" style={{ borderColor: LINE_COLORS.mountainFront }} />
+                Where the mountains begin
+              </li>
+            </ul>
           </div>
-        </aside>
+
+          {mode === '3d' && !full && (
+            <p className="-mt-3 text-body-sm text-stone lg:order-last lg:col-span-2">
+              Drag to turn the model. Press it first, then scroll or pinch to zoom, or use the buttons above.
+            </p>
+          )}
+
+          <aside
+            aria-label="Selected place and filters"
+            className={
+              !full
+                ? 'space-y-6 lg:max-h-[min(80vh,820px)] lg:overflow-y-auto lg:pr-1'
+                : selected
+                  ? 'absolute inset-x-2 bottom-2 z-40 max-h-[52%] touch-pan-y overflow-y-auto overscroll-contain rounded-lg shadow-xl sm:inset-x-auto sm:bottom-auto sm:right-3 sm:top-[4.25rem] sm:max-h-[calc(100%-5rem)] sm:w-[380px]'
+                  : 'hidden'
+            }
+          >
+            <div ref={card} className="rounded-lg border border-line bg-paper p-5">
+              {selected ? (
+                <PlaceCard place={selected} data={data} onSelectOrg={showOrg} onClose={() => setSelectedId(null)} />
+              ) : (
+                <p className="text-body text-slate">
+                  Select a city to zoom in, then a marker to see who is there. Each one comes with an address and
+                  coordinates you can copy.
+                </p>
+              )}
+            </div>
+
+            <div className={full ? 'hidden' : undefined}>
+              <div className={label}>City</div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" aria-pressed={city === null} onClick={() => chooseCity(null)} className={chip(city === null)}>
+                  All
+                </button>
+                {cities.map((c) => (
+                  <button
+                    key={c.name}
+                    type="button"
+                    aria-pressed={city === c.name}
+                    onClick={() => chooseCity(city === c.name ? null : c.name)}
+                    className={chip(city === c.name)}
+                  >
+                    {c.name}
+                    <span className="font-mono text-[11px] opacity-80">{cityCounts.get(c.name) ?? 0}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={full ? 'hidden' : undefined}>
+              <div className={label}>Kind of organization</div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" aria-pressed={groupIds.length === 0} onClick={() => setGroupIds([])} className={chip(groupIds.length === 0)}>
+                  All
+                </button>
+                {GROUPS.map((group) => {
+                  const on = groupIds.includes(group.id);
+                  return (
+                    <button key={group.id} type="button" aria-pressed={on} onClick={() => toggleGroup(group.id)} className={chip(on)}>
+                      <span style={{ color: on ? '#F7F3E8' : group.color }}>
+                        <Glyph shape={group.shape} size={12} />
+                      </span>
+                      {group.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-3 flex items-center gap-2 text-body-sm text-stone">
+                <span style={{ color: MIXED_COLOR }}>
+                  <Glyph shape="stack" size={12} />
+                </span>
+                Several kinds at one address
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
 
       <section aria-labelledby="map-list" className="mt-16">
