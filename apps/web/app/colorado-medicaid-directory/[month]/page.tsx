@@ -59,7 +59,7 @@ export default async function ReadoutIssuePage({
       <article className="mx-auto max-w-3xl">
         <header className="mb-8 border-b border-line pb-6">
           <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-            Medicaid directory readout
+            Medicaid Directory Check
             {issue.date ? ` · ${issue.date}` : ''}
             {issue.readTime ? ` · ${issue.readTime}` : ''}
           </div>
@@ -74,14 +74,14 @@ export default async function ReadoutIssuePage({
         <Markdown>{issue.content}</Markdown>
 
         <nav
-          aria-label="Readout pages"
+          aria-label="Directory Check pages"
           className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-body text-slate sm:flex-row sm:gap-8"
         >
           <Link href="/colorado-medicaid-directory#method" className={link}>
-            How the readout is made
+            How the check is made
           </Link>
           <Link href="/colorado-medicaid-directory" className={link}>
-            All readouts
+            All checks
           </Link>
         </nav>
       </article>

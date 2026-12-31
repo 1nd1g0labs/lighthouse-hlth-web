@@ -6,6 +6,7 @@ import path from 'node:path';
 
 import { resources } from '../lib/resources.ts';
 import { FIRST_READOUT } from '../lib/readouts.ts';
+import * as methodFigure from '../lib/method-diagram.ts';
 
 const APP = path.join(process.cwd(), 'app');
 const read = (file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
@@ -107,7 +108,7 @@ test('what the Vital Signs card says can be found on the audit page', () => {
 });
 
 test('the line shown before the first readout has one home', () => {
-  assert.equal(FIRST_READOUT, 'The first readout covers January 2027.');
+  assert.equal(FIRST_READOUT, 'The first check covers January 2027.');
   const page = read('app/colorado-medicaid-directory/page.tsx');
   assert.doesNotMatch(page, /const FIRST_READOUT/);
 });
@@ -131,6 +132,57 @@ test('the menu names the readout by its subject, the Medicaid directory', () => 
   assert.ok(m, 'the menu has no entry for the readout');
   assert.match(m[1], /Medicaid Directory/);
   assert.notEqual(m[1], 'Medicaid Readout');
+});
+
+test('the resource goes by one public name, Colorado Medicaid Directory Check', () => {
+  const card = resources.find((r) => r.slug === 'colorado-medicaid-directory');
+  assert.equal(card.title, 'Colorado Medicaid Directory Check');
+  const page = read('app/colorado-medicaid-directory/page.tsx');
+  assert.match(page, /const TITLE = 'Colorado Medicaid Directory Check';/);
+  assert.match(page, /A monthly check of Colorado's public Medicaid provider search/);
+  assert.match(read('lib/method-diagram.ts'), /How the Colorado Medicaid Directory Check is made, step by step\./);
+  assert.match(read('components/footer.tsx'), /Medicaid Directory Check/);
+  assert.match(read('app/colorado-medicaid-directory/[month]/page.tsx'), /Medicaid Directory Check/);
+  assert.match(
+    read('../../tools/medicaid-readout/drafts/readout-template.mdx'),
+    /^title: "Colorado Medicaid Directory Check: MONTH YEAR"$/m,
+  );
+  for (const file of [
+    'app/colorado-medicaid-directory/page.tsx',
+    'app/colorado-medicaid-directory/[month]/page.tsx',
+    'components/footer.tsx',
+    'components/nav.tsx',
+    'lib/method-diagram.ts',
+    'lib/readouts.ts',
+    'lib/resources.ts',
+    'content/readouts/colorado-medicaid-directory/method.md',
+    '../../tools/medicaid-readout/drafts/readout-template.mdx',
+  ]) {
+    assert.doesNotMatch(read(file), /directory readout/i, `${file} still carries the old name`);
+  }
+});
+
+test('a visitor reads "check" for each month, and the old word nowhere', () => {
+  const OLD = /readout/i;
+  assert.doesNotMatch(read('content/readouts/colorado-medicaid-directory/method.md'), OLD);
+  assert.doesNotMatch(read('components/footer.tsx'), OLD);
+  assert.doesNotMatch(read('components/nav.tsx'), OLD);
+  assert.doesNotMatch(FIRST_READOUT, OLD);
+  assert.doesNotMatch(JSON.stringify({ ...methodFigure }), OLD);
+  for (const card of resources) {
+    for (const words of [card.title, card.kind, card.blurb, card.linkLabel]) {
+      assert.doesNotMatch(words, OLD, `the ${card.slug} card still says "${words}"`);
+    }
+  }
+  // Page files keep the word in code names. What a visitor reads must not carry it.
+  const SHOWN = /Latest readout|Earlier readouts|All readouts|How the readout|Readout pages|\} readout|monthly readout|readout page/i;
+  assert.doesNotMatch(read('app/colorado-medicaid-directory/page.tsx'), SHOWN);
+  assert.doesNotMatch(read('app/colorado-medicaid-directory/[month]/page.tsx'), SHOWN);
+  assert.doesNotMatch(read('../../tools/medicaid-readout/drafts/readout-template.mdx'), SHOWN);
+  const page = read('app/colorado-medicaid-directory/page.tsx');
+  assert.match(page, /Latest check/);
+  assert.match(page, /Earlier checks/);
+  assert.match(page, /How the check is made/);
 });
 
 test('the hero names its three questions in the terms the sector uses, in the same order', () => {

@@ -15,12 +15,12 @@ export interface Resource {
 export const resources: Resource[] = [
   {
     slug: 'colorado-medicaid-directory',
-    title: 'Colorado Medicaid Directory Readout',
-    kind: 'Monthly readout · Free',
+    title: 'Colorado Medicaid Directory Check',
+    kind: 'Monthly check · Free',
     blurb:
       "When the state's search shows a provider as accepting new patients, how often does that office say it is taking new Medicaid patients?",
     href: '/colorado-medicaid-directory',
-    linkLabel: 'Read the readout',
+    linkLabel: 'See the Directory Check',
   },
   {
     slug: 'clinicarbon',

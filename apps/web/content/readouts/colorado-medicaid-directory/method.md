@@ -1,6 +1,6 @@
-# How the readout is made
+# How the check is made
 
-The readout answers one question. When the state's search shows a provider as accepting new patients, how often does that office say it is taking new Medicaid patients?
+The check answers one question. When the state's search shows a provider as accepting new patients, how often does that office say it is taking new Medicaid patients?
 
 ## The search
 
@@ -96,6 +96,6 @@ The draw can be repeated from this page, so a reader could find which offices we
 - Offices answer for themselves. We do not test whether a new patient can get an appointment.
 - It is one moment in time. A listing, or an office's answer, can change the next day.
 - It covers four kinds of care in ten ZIP codes. It is not a statewide average, and it says nothing about other kinds of care such as behavioral health or dental.
-- Every listing is drawn with "Accepting New Patients" checked. The readout tests that claim. It does not measure listings without it.
+- Every listing is drawn with "Accepting New Patients" checked. The check tests that claim. It does not measure listings without it.
 
 Questions and corrections are welcome at nick@lighthousehlth.com.

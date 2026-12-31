@@ -34,7 +34,7 @@ const MONTH_NAMES = [
 ];
 
 /** Shown wherever the readout is named before its first issue exists. */
-export const FIRST_READOUT = 'The first readout covers January 2027.';
+export const FIRST_READOUT = 'The first check covers January 2027.';
 
 export interface ReadoutIssue {
   month: string;
@@ -114,7 +114,7 @@ function readIssue(dir: string, month: string): ReadoutIssue {
 
   const label = monthLabel(month);
   const title = String(
-    data.title ?? `Colorado Medicaid directory readout: ${label}`
+    data.title ?? `Colorado Medicaid Directory Check: ${label}`
   );
   if (!title.endsWith(label)) {
     refuse(

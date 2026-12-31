@@ -38,7 +38,7 @@ const BLOCK_WITH_EVERY_OPTIONAL_PART = [
 ].join('\n');
 
 function issueText({
-  title = 'Colorado Medicaid directory readout: January 2027',
+  title = 'Colorado Medicaid Directory Check: January 2027',
   date = '"2027-02-03"',
   excerpt = '10 of 38 offices the state lists as accepting new patients said they are taking new Medicaid patients.',
   block = BLOCK,
@@ -65,7 +65,7 @@ ${told}
 
 We searched the state's public provider search with "Accepting New Patients" checked, from ten ZIP codes and for four kinds of care.
 
-The full method is on the readout page.
+The full method is on the Directory Check page.
 
 ## What this cannot say
 
@@ -77,7 +77,7 @@ The full method is on the readout page.
 function finished(month, changes = {}) {
   const [year, number] = month.split('-');
   return issueText({
-    title: `Colorado Medicaid directory readout: ${NAMES[Number(number) - 1]} ${year}`,
+    title: `Colorado Medicaid Directory Check: ${NAMES[Number(number) - 1]} ${year}`,
     date: `"${month}-28"`,
     ...changes,
   });
@@ -108,7 +108,7 @@ test('a finished issue loads with its month, title, date and excerpt', (t) => {
   const issues = getAllIssues(dir);
   assert.equal(issues.length, 1);
   assert.equal(issues[0].month, '2027-01');
-  assert.equal(issues[0].title, 'Colorado Medicaid directory readout: January 2027');
+  assert.equal(issues[0].title, 'Colorado Medicaid Directory Check: January 2027');
   assert.equal(issues[0].date, '2027-02-03');
   assert.match(issues[0].excerpt, /^10 of 38 offices/);
   assert.match(issues[0].content, /Of 38 listings/);
@@ -180,12 +180,19 @@ test('an unquoted date loads as the same day', (t) => {
 test('a file saved with a byte order mark and Windows line endings loads', (t) => {
   const text = '\uFEFF' + issueText().replace(/\n/g, '\r\n');
   const dir = folder(t, { '2027-01.mdx': text });
-  assert.equal(getAllIssues(dir)[0].title, 'Colorado Medicaid directory readout: January 2027');
+  assert.equal(getAllIssues(dir)[0].title, 'Colorado Medicaid Directory Check: January 2027');
+});
+
+test('an issue with no title of its own takes the public name and its month', (t) => {
+  const text = issueText().replace(/^title:.*\n/m, '');
+  assert.doesNotMatch(text, /^title:/m);
+  const dir = folder(t, { '2027-01.mdx': text });
+  assert.equal(getAllIssues(dir)[0].title, 'Colorado Medicaid Directory Check: January 2027');
 });
 
 const LEFTOVERS = {
-  'YEAR left in the title': { title: 'Colorado Medicaid directory readout: January YEAR' },
-  'MONTH left in the title': { title: 'Colorado Medicaid directory readout: MONTH 2027' },
+  'YEAR left in the title': { title: 'Colorado Medicaid Directory Check: January YEAR' },
+  'MONTH left in the title': { title: 'Colorado Medicaid Directory Check: MONTH 2027' },
   'MM-DD left in the date': { date: '"2027-MM-DD"' },
   'YYYY left in the date': { date: '"YYYY-02-05"' },
   'DRAWN left in the excerpt': { excerpt: '10 of DRAWN offices said they are taking new Medicaid patients.' },
@@ -270,5 +277,5 @@ test('the method comes back without its own top heading', (t) => {
 
 test('the site\'s own readout folder loads', () => {
   assert.ok(Array.isArray(getAllIssues()));
-  assert.match(getMethod(), /^The readout answers one question\./);
+  assert.match(getMethod(), /^The check answers one question\./);
 });

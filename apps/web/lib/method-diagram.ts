@@ -169,7 +169,7 @@ export const STEPS: Step[] = [
 
 /** The four lines of a readout, in the method's own words. */
 export const PUBLISHED = {
-  title: 'The four lines of every readout',
+  title: 'The four lines of every check',
   lines: [
     'Answered within two calls',
     'Confirmed the listed provider at that office',
@@ -233,10 +233,10 @@ export const LIMITS: Fact[] = [
 
 /** The few words of the figure that are labels, not statements about the method. */
 export const LABELS = {
-  caption: 'How the Colorado Medicaid Directory Readout is made, step by step.',
+  caption: 'How the Colorado Medicaid Directory Check is made, step by step.',
   yes: 'yes',
   ofThose: 'of those',
   held: 'The same every month',
-  limits: 'What the readout does not show',
+  limits: 'What the check does not show',
   full: 'The method in full',
 };

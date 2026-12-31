@@ -7,14 +7,14 @@ import { LABELS } from '@/lib/method-diagram';
 import { FIRST_READOUT, getAllIssues, getMethod, monthLabel } from '@/lib/readouts';
 
 const SITE_URL = 'https://www.lighthousehlth.com';
-const TITLE = 'Colorado Medicaid Directory Readout';
+const TITLE = 'Colorado Medicaid Directory Check';
 
 export function generateMetadata(): Metadata {
   // Until the first issue is out, the description must not read as if a call has been made.
   const description =
     getAllIssues().length > 0
-      ? "A monthly readout on Colorado's public Medicaid provider search: about 40 listings, checked by phone, counts only."
-      : "A monthly readout on Colorado's public Medicaid provider search, starting with January 2027: about 40 listings, each office phoned, counts only.";
+      ? "A monthly check of Colorado's public Medicaid provider search: about 40 listings, checked by phone, counts only."
+      : "A monthly check of Colorado's public Medicaid provider search, starting with January 2027: about 40 listings, each office phoned, counts only.";
   const url = `${SITE_URL}/colorado-medicaid-directory`;
 
   return {
@@ -54,12 +54,12 @@ export default function ReadoutPage() {
         </header>
 
         {latest ? (
-          <section aria-labelledby="latest-readout" className="mb-14">
+          <section aria-labelledby="latest-check" className="mb-14">
             <div className={eyebrow}>
-              Latest readout{latest.date ? ` · ${latest.date}` : ''}
+              Latest check{latest.date ? ` · ${latest.date}` : ''}
             </div>
             <h2
-              id="latest-readout"
+              id="latest-check"
               className="mt-2 font-display text-h3 font-medium text-forest"
             >
               {latest.title}
@@ -76,7 +76,7 @@ export default function ReadoutPage() {
                 href={`/colorado-medicaid-directory/${latest.month}`}
                 className="text-forest underline decoration-aspen decoration-2 underline-offset-4 hover:decoration-forest"
               >
-                Permanent link to the {monthLabel(latest.month)} readout
+                Permanent link to the {monthLabel(latest.month)} check
               </Link>
             </p>
           </section>
@@ -93,7 +93,7 @@ export default function ReadoutPage() {
             id="method-heading"
             className="mb-6 font-display text-h3 font-medium text-forest"
           >
-            How the readout is made
+            How the check is made
           </h2>
           {/* The picture first. The words below it stay the reference. */}
           <MethodDiagram className="lg:-mx-24" />
@@ -105,14 +105,14 @@ export default function ReadoutPage() {
 
         {earlier.length > 0 && (
           <section
-            aria-labelledby="earlier-readouts"
+            aria-labelledby="earlier-checks"
             className="mt-14 border-t border-line pt-10"
           >
             <h2
-              id="earlier-readouts"
+              id="earlier-checks"
               className="mb-4 font-display text-h3 font-medium text-forest"
             >
-              Earlier readouts
+              Earlier checks
             </h2>
             <ul className="space-y-2 text-body text-slate">
               {earlier.map((issue) => (
