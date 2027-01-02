@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { Section } from '@/components/section';
 import { getAllPosts } from '@/lib/blog';
 import { FIRST_READOUT, getAllIssues } from '@/lib/readouts';
-import { resources } from '@/lib/resources';
+import { cardSpan, resources } from '@/lib/resources';
 import { FadeIn, StaggerChildren, StaggerItem } from '@/components/motion';
 
 export const metadata: Metadata = {
@@ -18,6 +18,13 @@ const AXES = [
   { term: 'Administrative burden', plain: 'Care that is easier to give.' },
   { term: 'Total cost of care', plain: 'Care that costs less to get and to give.' },
 ];
+
+/** Grid classes for each width a resource card can take. See cardSpan. */
+const SPAN = {
+  half: 'lg:col-span-3',
+  third: 'lg:col-span-2',
+  thirdLast: 'md:col-span-2 lg:col-span-2',
+} as const;
 
 export default function Home() {
   // Until the first readout is out, its card says when the first one is due.
@@ -95,9 +102,9 @@ export default function Home() {
               Resources
             </h2>
           </FadeIn>
-          <StaggerChildren className="mt-8 grid auto-rows-fr gap-6 md:grid-cols-2">
-            {resources.map((resource) => (
-              <StaggerItem key={resource.slug} className="h-full">
+          <StaggerChildren className="mt-8 grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-6">
+            {resources.map((resource, index) => (
+              <StaggerItem key={resource.slug} className={`h-full ${SPAN[cardSpan(index, resources.length)]}`}>
                 <Link
                   href={resource.href}
                   className="group flex h-full flex-col rounded-sm border p-8 transition-shadow duration-300 hover:shadow-md"

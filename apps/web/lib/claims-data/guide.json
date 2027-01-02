@@ -1,0 +1,256 @@
+{
+  "publisher": {
+    "name": "Center for Improving Value in Health Care",
+    "short": "CIVHC",
+    "url": "https://civhc.org/the-co-apcd/"
+  },
+  "tools": [
+    {
+      "id": "whats-in-the-co-apcd",
+      "name": "CO APCD Insights Dashboard",
+      "url": "https://civhc.org/public-data/whats-in-the-co-apcd/",
+      "answers": "What is in the database itself: how many claims and how many people it holds, by year, by kind of insurer and by kind of claim (medical, dental, pharmacy).",
+      "rests_on": "The whole database. The page says claims for traditional Medicare are not complete, and that coverage through the VA, TRICARE and the Indian Health Service is not in the database. No range of years is stated on the page.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/08/FY25_CO-APCD-Insights-Dashboard_FINAL.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/whats-in-the-co-apcd/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "shop-for-care",
+      "name": "Shop for Care",
+      "url": "https://civhc.org/public-data/shop-for-care/",
+      "answers": "What a common procedure costs at different Colorado facilities, so a patient can compare before booking.",
+      "rests_on": "Claims paid by private insurers only, as the page states. Medicare and Medicaid claims are not used in this tool. No range of years is stated on the page.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/Methodology_Shop-for-Care_FY26_.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/shop-for-care/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "colorado-county-profiles",
+      "name": "Colorado County Profiles",
+      "url": "https://civhc.org/public-data/colorado-county-profiles/",
+      "answers": "For each county: how residents are insured, what care costs, and how use of care is changing.",
+      "rests_on": "Commercial and Medicaid coverage. Enrollment counts use files from August 2024 and August 2025, as the page states.",
+      "method": {
+        "kind": "on-page",
+        "note": "A method section on the tool's page. No separate document is linked."
+      },
+      "download": "files",
+      "download_note": "one profile per county",
+      "source": "https://civhc.org/public-data/colorado-county-profiles/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "community-dashboard",
+      "name": "Community Dashboard",
+      "url": "https://civhc.org/public-data/community-dashboard/",
+      "answers": "How cost, quality, access and use of care compare across Colorado counties and regions.",
+      "rests_on": "Claims for insured Coloradans in the database. No range of years is stated on the page.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/Community_Dashboard_Methodology_Summer_2026_.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/community-dashboard/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "colorado-dental-health",
+      "name": "Colorado Dental Health",
+      "url": "https://civhc.org/public-data/colorado-dental-health/",
+      "answers": "How dental care is used and what it costs across Colorado.",
+      "rests_on": "Commercial dental claims from 2022 to 2025, as the page states. The page reports a problem in how one insurer recorded dental claims and says which claims are affected.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/10/FY27_Colorado-Dental-Health-Analysis_Final_Methodology.pdf"
+      },
+      "download": "none",
+      "source": "https://civhc.org/public-data/colorado-dental-health/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "provider-payment-tool",
+      "name": "Provider Payment Tool",
+      "url": "https://civhc.org/public-data/provider-payment-tool/",
+      "answers": "How payments to providers for the same service differ by year, kind of provider, insurer and region. It was created under a 2022 state law on payment transparency (Senate Bill 22-068).",
+      "rests_on": "In-network payments from the public and private insurers that submit to the database, 2018 to 2025, as the page states. When we read it, the page said traditional Medicare data was not available in the tool.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/10/Provider-Payment-Tool-Summary-and-Methods_FY27_FINAL.pdf"
+      },
+      "download": "none",
+      "source": "https://civhc.org/public-data/provider-payment-tool/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "prescription-drug-rebates",
+      "name": "Prescription Drug Rebates",
+      "url": "https://civhc.org/public-data/prescription-drug-rebates/",
+      "answers": "How manufacturer rebates change what prescription drugs cost in Colorado, by kind of insurer and kind of drug.",
+      "rests_on": "Not stated on the page. See the method document.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/Drug-Rebate-Methodology-FY26_-FINAL.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/prescription-drug-rebates/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "medicare-reference-pricing",
+      "name": "Medicare Reference Pricing",
+      "url": "https://civhc.org/public-data/medicare-reference-pricing/",
+      "answers": "What commercial insurers pay hospitals and surgery centers for inpatient and outpatient care, as a percentage of what Medicare pays.",
+      "rests_on": "Commercial claims. The page describes a correction to how Medicare amounts for 2023 were estimated. No range of years is stated on the page.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/MRBP-Methodology-FY26_Final.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/medicare-reference-pricing/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "alternative-payment-models",
+      "name": "Alternative Payment Models",
+      "url": "https://civhc.org/public-data/alternative-payment-models/",
+      "answers": "How far Colorado has moved from paying for each service to other payment arrangements.",
+      "rests_on": "Not stated on the page. See the method document.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/FY26_APM_Methodology.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/alternative-payment-models/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "chronic-conditions-analysis",
+      "name": "Chronic Conditions Analysis",
+      "url": "https://civhc.org/public-data/chronic-conditions-analysis/",
+      "answers": "Cost, prevalence and trend for a list of chronic conditions, heart disease and diabetes among them.",
+      "rests_on": "Claims from 2017 to 2024, as the page states.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/ChronicConditions_Methodology_Spring_2026_.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/chronic-conditions-analysis/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "telehealth-analyses",
+      "name": "Telehealth Analyses",
+      "url": "https://civhc.org/public-data/telehealth-analyses/",
+      "answers": "How Coloradans use telehealth, who faces barriers to it, and how policy has changed. It is a set of dashboards and three briefs.",
+      "rests_on": "Not stated on the page.",
+      "method": {
+        "kind": "none",
+        "note": "None linked on the tool's page."
+      },
+      "download": "files",
+      "download_note": "the briefs",
+      "source": "https://civhc.org/public-data/telehealth-analyses/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "low-value-care",
+      "name": "Low Value Care",
+      "url": "https://civhc.org/public-data/low-value-care/",
+      "answers": "Which services that offer patients little benefit are being delivered in Colorado, and what they cost.",
+      "rests_on": "Not stated on the page. See the method document.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/LVC-Methodology-2023-Update.pdf"
+      },
+      "download": "request-form",
+      "source": "https://civhc.org/public-data/low-value-care/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "health-equity-analysis",
+      "name": "Health Equity Analysis",
+      "url": "https://civhc.org/public-data/health-equity-analysis/",
+      "answers": "How social factors in a community relate to access to care and use of care.",
+      "rests_on": "Not stated on the page beyond the database. Maps use 2019 census tract boundaries, as the page states.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/09/Health-Equity-Analysis_Methods.pdf"
+      },
+      "download": "none",
+      "source": "https://civhc.org/public-data/health-equity-analysis/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "primary-care-spending",
+      "name": "Primary Care Spending",
+      "url": "https://civhc.org/public-data/primary-care-spending/",
+      "answers": "Yearly reports on what Colorado spends on primary care and through alternative payment models, required by a 2019 state law (House Bill 19-1233).",
+      "rests_on": "Not stated on the page. Each report carries its own method.",
+      "method": {
+        "kind": "none",
+        "note": "None linked separately on the tool's page."
+      },
+      "download": "files",
+      "download_note": "the reports",
+      "source": "https://civhc.org/public-data/primary-care-spending/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "co-apcd-out-of-network-data",
+      "name": "CO APCD Out Of Network Data",
+      "url": "https://civhc.org/public-data/co-apcd-out-of-network-data/",
+      "answers": "Payment data published to support a 2019 state law on surprise out-of-network bills (House Bill 19-1174).",
+      "rests_on": "Not stated on the page. See the method document.",
+      "method": {
+        "kind": "document",
+        "url": "https://e1.nmcdn.io/assets/civhc/wp-content/uploads/2026/08/CO-APCD-Support-for-HB-19-1174-Overview-and-Methods-2022-Service-Dates_20231214.pdf"
+      },
+      "download": "files",
+      "source": "https://civhc.org/public-data/co-apcd-out-of-network-data/",
+      "read_on": "2027-01-01"
+    },
+    {
+      "id": "covid-19",
+      "name": "COVID-19",
+      "url": "https://civhc.org/public-data/covid-19/",
+      "answers": "A set of analyses from the pandemic: testing prices, the pause in elective procedures, and telehealth use.",
+      "rests_on": "Not stated on the page.",
+      "method": {
+        "kind": "none",
+        "note": "None linked on the tool's page."
+      },
+      "download": "none",
+      "source": "https://civhc.org/public-data/covid-19/",
+      "read_on": "2027-01-01"
+    }
+  ],
+  "database": {
+    "claim": {
+      "text": "CIVHC describes a claim as holding charges, diagnosis, location and the services delivered.",
+      "source": "https://civhc.org/the-co-apcd/"
+    },
+    "missing": [
+      {
+        "text": "Self-insured employer plans governed by federal law (ERISA) may send their claims but are not required to.",
+        "source": "https://civhc.org/the-co-apcd/"
+      },
+      {
+        "text": "Coverage through the VA, TRICARE and the Indian Health Service is not in the database.",
+        "source": "https://civhc.org/public-data/whats-in-the-co-apcd/"
+      },
+      {
+        "text": "Claims for traditional Medicare are not complete.",
+        "source": "https://civhc.org/public-data/whats-in-the-co-apcd/"
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { resources } from '../lib/resources.ts';
+import { cardSpan, resources } from '../lib/resources.ts';
 import { FIRST_READOUT } from '../lib/readouts.ts';
 import * as methodFigure from '../lib/method-diagram.ts';
 
@@ -23,10 +23,10 @@ function resolves(href) {
 const internalLinks = (source) =>
   [...source.matchAll(/href[=:]\s*["'{]+(\/[^"'}]*)/g)].map((m) => m[1]);
 
-test('the home page lists four resources, the readout first and CliniCarbon beside it', () => {
+test('the home page lists five resources, the readout first and CliniCarbon beside it', () => {
   assert.deepEqual(
     resources.map((r) => r.slug),
-    ['colorado-medicaid-directory', 'clinicarbon', 'front-range-health-map', 'vital-signs'],
+    ['colorado-medicaid-directory', 'clinicarbon', 'front-range-health-map', 'colorado-claims-data', 'vital-signs'],
   );
 });
 
@@ -35,10 +35,18 @@ test('the menu and the sitemap carry the map', () => {
   assert.match(read('app/sitemap.ts'), /\/front-range-health-map`/);
 });
 
-test('four resource cards sit two by two, so none is left alone on a row', () => {
+test('resource cards sit in rows of two, or two then three, so none is left alone on a row', () => {
+  const spans = (count) => Array.from({ length: count }, (_, i) => cardSpan(i, count));
+  assert.deepEqual(spans(4), ['half', 'half', 'half', 'half']);
+  assert.deepEqual(spans(5), ['half', 'half', 'third', 'third', 'thirdLast']);
+  assert.deepEqual(spans(6), ['half', 'half', 'half', 'half', 'half', 'half']);
+  assert.deepEqual(spans(3), ['third', 'third', 'thirdLast']);
   const home = read('app/page.tsx');
-  assert.match(home, /grid auto-rows-fr gap-6 md:grid-cols-2"/);
-  assert.equal(home.includes('lg:grid-cols-3">\n            {resources.map'), false);
+  assert.match(home, /grid auto-rows-fr gap-6 md:grid-cols-2 lg:grid-cols-6"/);
+  assert.match(home, /half: 'lg:col-span-3'/);
+  assert.match(home, /third: 'lg:col-span-2'/);
+  assert.match(home, /thirdLast: 'md:col-span-2 lg:col-span-2'/);
+  assert.match(home, /cardSpan\(index, resources\.length\)/);
 });
 
 /** Every .tsx file that makes up a card's target page, as [name, source] pairs. */

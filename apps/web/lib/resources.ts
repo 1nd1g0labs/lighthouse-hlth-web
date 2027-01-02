@@ -41,6 +41,15 @@ export const resources: Resource[] = [
     linkLabel: 'Open the map',
   },
   {
+    slug: 'colorado-claims-data',
+    title: 'Colorado Claims Data Guide',
+    kind: 'Guide · Free',
+    blurb:
+      "The free public tools built on Colorado's claims database, in one place: what each one answers and where its method is written down.",
+    href: '/colorado-claims-data',
+    linkLabel: 'See the guide',
+  },
+  {
     slug: 'vital-signs',
     title: 'Vital Signs',
     kind: 'Hospital climate audit · Free',
@@ -49,3 +58,16 @@ export const resources: Resource[] = [
     linkLabel: 'Start the audit',
   },
 ];
+
+/** How wide a card sits in the home page grid. */
+export type CardSpan = 'half' | 'third' | 'thirdLast';
+
+/**
+ * Cards sit two to a row. With an odd number the last three share a row, so
+ * none is left alone. 'thirdLast' is the final card of such a row: where the
+ * grid has only two columns it fills the row by itself.
+ */
+export function cardSpan(index: number, count: number): CardSpan {
+  if (count % 2 === 0 || index < count - 3) return 'half';
+  return index === count - 1 ? 'thirdLast' : 'third';
+}
