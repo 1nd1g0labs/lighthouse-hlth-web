@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { AsOf } from '@/components/as-of';
 import { Section } from '@/components/section';
 import { Markdown } from '@/components/markdown';
 import { MethodDiagram } from '@/components/method-diagram';
@@ -37,6 +38,11 @@ const eyebrow =
 export default function ReadoutPage() {
   const [latest, ...earlier] = getAllIssues();
   const method = getMethod();
+  // The month after the latest check, as 'YYYY-MM'.
+  const following = (month: string) => {
+    const [year, number] = month.split('-').map(Number);
+    return number === 12 ? `${year + 1}-01` : `${year}-${String(number + 1).padStart(2, '0')}`;
+  };
 
   return (
     <Section className="bg-canvas">
@@ -51,6 +57,19 @@ export default function ReadoutPage() {
             patients, how often does that office say it is taking new Medicaid
             patients?
           </p>
+          {latest ? (
+            <AsOf
+              asOf={monthLabel(latest.month)}
+              next={`when the ${monthLabel(following(latest.month))} check is published`}
+              className="mt-4"
+            />
+          ) : (
+            <AsOf
+              asOf="January 1, 2027, no check has been published"
+              next="when the January 2027 check is published"
+              className="mt-4"
+            />
+          )}
         </header>
 
         {latest ? (

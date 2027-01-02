@@ -50,6 +50,15 @@ export const resources: Resource[] = [
     linkLabel: 'See the guide',
   },
   {
+    slug: 'colorado-health-insurance',
+    title: 'Health insurance in Colorado',
+    kind: 'Explainer · Free',
+    blurb:
+      "How to find, vet and use health insurance in Colorado, with a simulator that shows what a plan's terms cost by month.",
+    href: '/colorado-health-insurance',
+    linkLabel: 'Open the explainer',
+  },
+  {
     slug: 'vital-signs',
     title: 'Vital Signs',
     kind: 'Hospital climate audit · Free',

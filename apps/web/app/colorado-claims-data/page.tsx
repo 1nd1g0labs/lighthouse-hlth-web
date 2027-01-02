@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AsOf } from '@/components/as-of';
 import { Section } from '@/components/section';
 import { downloadText, longDate, problems } from '@/lib/claims-data/guide';
 import type { Guide } from '@/lib/claims-data/guide';
@@ -62,6 +63,11 @@ export default function ColoradoClaimsDataPage() {
           Lighthouse HLTH does not hold, license or publish this data, and is not affiliated with or endorsed by CIVHC.
           Every link below goes to the publisher&apos;s own pages and documents.
         </p>
+        <AsOf
+          asOf="January 1, 2027, the date each source was read"
+          next="April 2027, when each source is read again"
+          className="mt-4"
+        />
       </header>
 
       <section aria-labelledby="tools" className="mt-16">

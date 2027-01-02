@@ -23,10 +23,17 @@ function resolves(href) {
 const internalLinks = (source) =>
   [...source.matchAll(/href[=:]\s*["'{]+(\/[^"'}]*)/g)].map((m) => m[1]);
 
-test('the home page lists five resources, the readout first and CliniCarbon beside it', () => {
+test('the home page lists six resources, the readout first and CliniCarbon beside it', () => {
   assert.deepEqual(
     resources.map((r) => r.slug),
-    ['colorado-medicaid-directory', 'clinicarbon', 'front-range-health-map', 'colorado-claims-data', 'vital-signs'],
+    [
+      'colorado-medicaid-directory',
+      'clinicarbon',
+      'front-range-health-map',
+      'colorado-claims-data',
+      'colorado-health-insurance',
+      'vital-signs',
+    ],
   );
 });
 

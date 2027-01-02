@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AsOf } from '@/components/as-of';
 import { Section } from '@/components/section';
 import { MapExplorer } from '@/components/front-range/map-explorer';
 import { RELIEF_EXAGGERATION } from '@/lib/front-range/terrain';
@@ -51,6 +52,11 @@ export default function FrontRangeHealthMapPage() {
           Organizations along Colorado&apos;s Front Range whose work touches patient health, the cost of care and its
           quality, each placed where it is.
         </p>
+        <AsOf
+          asOf={`${longDate(data.generated)}, the date this list was last built`}
+          next="April 2027, when each entry's link and address are read again"
+          className="mt-4"
+        />
       </header>
 
       <MapExplorer data={data} meta={terrainMeta} lines={lines} />
