@@ -101,7 +101,7 @@ const HOSTS = [
 ];
 
 test('every source is one of the named public sites', () => {
-  assert.equal(Object.keys(SOURCES).length, 23);
+  assert.equal(Object.keys(SOURCES).length, 24);
   for (const [key, url] of Object.entries(SOURCES)) {
     assert.ok(HOSTS.some((h) => url.startsWith(h)), `${key}: ${url}`);
   }
@@ -132,8 +132,11 @@ test('the page links to the three resources it builds on, and to nothing that se
     assert.ok(src.includes(`href="${href}"`), href);
   }
   assert.doesNotMatch(src, /mailto:|\/contact|cal\.com|onehealthcto|<form\b|type="email"/i);
-  assert.ok(!read('components/nav.tsx').includes('colorado-health-insurance'));
   assert.ok(!read('components/footer.tsx').includes('colorado-health-insurance'));
+});
+
+test('the menu lists the page, under a name that says what it holds', () => {
+  assert.match(read('components/nav.tsx'), /href: '\/colorado-health-insurance', label: 'Insurance Simulator'/);
 });
 
 test('no billing code appears anywhere in the page, the tool or its data', () => {
@@ -151,6 +154,41 @@ test('the tool says what it is and keeps what is typed in the browser', () => {
   assert.ok(src.includes('These amounts are examples to show the arithmetic. They are not prices.'));
   const code = tool() + read('lib/insurance/simulate.ts');
   assert.doesNotMatch(code, /\bfetch\(|localStorage|sessionStorage|document\.cookie|sendBeacon|useAnalytics|XMLHttpRequest/);
+});
+
+test('the tool says it is a simulation, beside the controls, and links to the reasons', () => {
+  const src = flat(tool());
+  assert.ok(src.includes('It is a simulation, not a quote, a bill or a prediction of what you will pay. Your costs will differ.'));
+  assert.match(src, /<div role="note"/);
+  assert.ok(src.includes('href="#why-your-costs-will-differ"'));
+  assert.ok(src.includes('id="why-your-costs-will-differ"'));
+});
+
+test('the tool lists common reasons real costs differ, and says the list is not complete', () => {
+  const src = flat(tool());
+  assert.ok(src.includes('Why your costs will differ'));
+  assert.ok(src.includes('Common reasons your numbers will not match this simulation (not a complete list):'));
+  const list = src.slice(src.indexOf('id="why-your-costs-will-differ"'), src.indexOf('How the arithmetic works'));
+  assert.equal([...list.matchAll(/<li\b/g)].length, 10);
+  for (const words of [
+    'The amounts are examples.',
+    'before the deductible is met.',
+    'separate deductibles for certain services.',
+    'an individual deductible and a family deductible.',
+    'care outside the network, services the plan does not cover',
+    'Premium tax credits and an employer',
+    'Prescriptions are left out.',
+    'Bills often arrive later.',
+    'A change of plan during the year is left out.',
+    'Your plan documents govern.',
+  ]) {
+    assert.ok(list.includes(words), words);
+  }
+  for (const key of ['H-DED', 'H-OOP', 'C4']) assert.ok(list.includes(`<Cite k="${key}"`), key);
+  assert.equal(SOURCES['H-DED'], 'https://www.healthcare.gov/glossary/deductible/');
+  // said once: the old closing lines of the arithmetic list give way to the new section
+  assert.ok(!src.includes('Real plans differ in details this leaves out.'));
+  assert.equal(src.split('Your plan documents govern.').length - 1, 1);
 });
 
 test('the tool shows numbers and labels, with no sentence that compares or advises', () => {
@@ -180,7 +218,16 @@ test('each resource page shows when it was last true and what will change it', (
   assert.match(asOf, /Next revision: \{next\}/);
 });
 
-test('the one page to print is a file on the site and the page links to it', () => {
-  assert.ok(existsSync(new URL('../public/colorado-health-insurance-one-page.pdf', import.meta.url)));
-  assert.ok(page().includes('href="/colorado-health-insurance-one-page.pdf"'));
+test('the print version is a file on the site, the page links to it, and the old address still leads there', () => {
+  assert.ok(existsSync(new URL('../public/colorado-health-insurance-print.pdf', import.meta.url)));
+  assert.ok(!existsSync(new URL('../public/colorado-health-insurance-one-page.pdf', import.meta.url)));
+  const src = flat(page());
+  assert.ok(src.includes('href="/colorado-health-insurance-print.pdf"'));
+  assert.ok(src.includes('Print version (PDF, two pages)'));
+  assert.ok(!src.includes('one-page.pdf'));
+  const config = flat(read('next.config.ts'));
+  assert.match(
+    config,
+    /source: '\/colorado-health-insurance-one-page\.pdf', destination: '\/colorado-health-insurance-print\.pdf', permanent: true/,
+  );
 });

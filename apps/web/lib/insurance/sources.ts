@@ -18,6 +18,7 @@ export const SOURCES = {
     'https://doi.colorado.gov/types-of-insurance/health-insurance/health-insurance-initiatives/federal-no-surprises-act/colorado',
   'H-PTC': 'https://www.healthcare.gov/glossary/premium-tax-credit/',
   'H-OOP': 'https://www.healthcare.gov/glossary/out-of-pocket-maximum-limit/',
+  'H-DED': 'https://www.healthcare.gov/glossary/deductible/',
   'H-CAT': 'https://www.healthcare.gov/choose-a-plan/catastrophic-health-plans/',
   'H-SBC1': 'https://www.healthcare.gov/glossary/summary-of-benefits-and-coverage/',
   'H-SBC2': 'https://www.healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage/',

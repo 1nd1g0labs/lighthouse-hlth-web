@@ -37,6 +37,8 @@ const typed = (s: string) => (s.trim() === '' || !Number.isFinite(Number(s)) ? n
 const label = 'font-mono text-[11px] uppercase tracking-[0.16em] text-stone';
 const field =
   'mt-1 w-full rounded-sm border border-line bg-canvas px-3 py-2 text-body text-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-forest';
+const jump =
+  'font-medium text-forest underline decoration-aspen decoration-2 underline-offset-4 hover:decoration-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest';
 const choice = (on: boolean) =>
   clsx(
     'rounded-sm border px-3 py-2 text-left text-body-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest',
@@ -79,10 +81,18 @@ export function PlanYearSimulator() {
       <p className="mt-2 max-w-3xl text-body text-slate">
         Pick a plan and a year of care. The chart shows what is paid each month. Change any number.
       </p>
-      <p className="mt-2 max-w-3xl text-body-sm text-stone">
-        General information, not insurance, legal or medical advice. The simulator does arithmetic on the numbers
-        shown. It does not recommend a plan.
-      </p>
+      <div role="note" className="mt-4 max-w-3xl rounded-sm border-l-4 border-aspen bg-canvas px-4 py-3 text-body text-slate">
+        <p>
+          General information, not insurance, legal or medical advice. The simulator does arithmetic on the numbers
+          shown. It does not recommend a plan.
+        </p>
+        <p className="mt-2">
+          It is a simulation, not a quote, a bill or a prediction of what you will pay. Your costs will differ.{' '}
+          <a href="#why-your-costs-will-differ" className={jump}>
+            Why your costs will differ
+          </a>
+        </p>
+      </div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-3">
         <fieldset>
@@ -347,6 +357,48 @@ export function PlanYearSimulator() {
         </div>
       )}
 
+      <div id="why-your-costs-will-differ" className="mt-8 scroll-mt-24 border-t border-line pt-6">
+        <h3 className="font-display text-xl font-medium text-forest">Why your costs will differ</h3>
+        <p className="mt-2 max-w-3xl text-body text-slate">
+          Every plan and every year of care is different. Common reasons your numbers will not match this simulation
+          (not a complete list):
+        </p>
+        <ul className="mt-4 list-disc pl-5 text-body-sm text-slate marker:text-aspen-700 md:columns-2 md:gap-x-12 [&>li]:mb-3 [&>li]:break-inside-avoid">
+          <li>The amounts are examples. What a provider charges, and what a plan allows for the same care, vary.</li>
+          <li>
+            Plans treat kinds of care differently. Many plans pay for certain services, like a checkup, before the
+            deductible is met. <Cite k="H-DED" /> The simulator treats every visit alike and all other care alike.
+          </li>
+          <li>
+            Some plans have separate deductibles for certain services. <Cite k="H-DED" />
+          </li>
+          <li>
+            Family plans often have both an individual deductible and a family deductible. <Cite k="H-DED" /> The
+            simulator follows one person.
+          </li>
+          <li>
+            The out-of-pocket maximum does not include care outside the network, services the plan does not cover, or
+            charges above the plan&apos;s allowed amount. <Cite k="H-OOP" /> The simulator treats all care as covered
+            and inside the network.
+          </li>
+          <li>
+            The premium is one flat amount here. Premium tax credits and an employer&apos;s share are left out.
+          </li>
+          <li>Prescriptions are left out.</li>
+          <li>
+            Public programs: buy-in programs charge a monthly premium. <Cite k="S-BA" /> Child Health Plan Plus
+            members have co-pays. <Cite k="M2" /> The Health First Colorado terms here show neither, and leave out the
+            $8 emergency room co-pay.
+          </li>
+          <li>Each cost is shown in the month of the care. Bills often arrive later.</li>
+          <li>A change of plan during the year is left out. A new plan has its own terms.</li>
+        </ul>
+        <p className="mt-4 max-w-3xl text-body-sm text-slate">
+          For your own numbers, use your plan&apos;s Summary of Benefits and Coverage, or ask the plan. Brokers and
+          assisters help at no charge. <Cite k="C4" /> Your plan documents govern.
+        </p>
+      </div>
+
       <div className="mt-8 max-w-3xl border-t border-line pt-6 text-body-sm text-slate">
         <h3 className={label}>How the arithmetic works</h3>
         <ol className="mt-2 list-decimal space-y-1 pl-5">
@@ -360,12 +412,7 @@ export function PlanYearSimulator() {
             out-of-pocket maximum is met. After that the plan pays covered care in full.
           </li>
           <li>Care before coverage starts is paid in full by you and counts toward nothing.</li>
-          <li>
-            Left out: prescriptions, care outside the network, services a plan does not cover, premium tax credits,
-            and the $8 emergency room co-pay.
-          </li>
         </ol>
-        <p className="mt-3">Real plans differ in details this leaves out. Your plan documents govern.</p>
         <p className="mt-3 text-stone">Nothing you type here is saved or sent.</p>
       </div>
     </section>

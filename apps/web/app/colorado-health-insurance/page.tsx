@@ -273,8 +273,8 @@ export default function ColoradoHealthInsurancePage() {
         </ul>
         <p className="mt-8 text-body text-slate">General information, not insurance, legal or medical advice.</p>
         <p className="mt-2 text-body text-slate">
-          <a href="/colorado-health-insurance-one-page.pdf" className={link}>
-            One page to print (PDF)
+          <a href="/colorado-health-insurance-print.pdf" className={link}>
+            Print version (PDF, two pages)
           </a>
           . As of {AS_OF}.
         </p>

@@ -116,12 +116,12 @@ test('the read date is not offered as a statement that a tool is current', () =>
   assert.match(page, /The read date says when we looked\. It does not say the tool is current\./);
 });
 
-test('the page declares its own address and stays out of the menu and the footer', () => {
+test('the page declares its own address, is in the menu and stays out of the footer', () => {
   const page = read(PAGE);
   assert.match(page, /const SITE_URL = 'https:\/\/www\.lighthousehlth\.com';/);
   assert.match(page, /`\$\{SITE_URL\}\/colorado-claims-data`/);
   assert.match(page, /canonical: url/);
-  assert.doesNotMatch(read('components/nav.tsx'), /colorado-claims-data/);
+  assert.match(read('components/nav.tsx'), /href: '\/colorado-claims-data', label: 'Claims Data Guide'/);
   assert.doesNotMatch(read('components/footer.tsx'), /colorado-claims-data/);
 });
 

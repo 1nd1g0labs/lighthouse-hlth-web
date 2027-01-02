@@ -136,6 +136,17 @@ test('every menu and footer link leads somewhere', () => {
   }
 });
 
+test('the menu lists every resource on the home page, in the same order, under one button', () => {
+  const nav = read('components/nav.tsx');
+  const block = nav.slice(nav.indexOf('const resourceLinks = ['), nav.indexOf('];', nav.indexOf('const resourceLinks = [')));
+  const listed = [...block.matchAll(/href: '([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(listed, resources.map((r) => r.href));
+  assert.match(nav, /aria-expanded=\{resourcesOpen\}/);
+  assert.match(nav, />\s*Resources\s*</);
+  // phones get the same list
+  assert.equal([...nav.matchAll(/resourceLinks\.map\(/g)].length, 2);
+});
+
 test('the menu carries the readout and CliniCarbon side by side', () => {
   const nav = read('components/nav.tsx');
   assert.match(nav, /href: '\/colorado-medicaid-directory'/);
